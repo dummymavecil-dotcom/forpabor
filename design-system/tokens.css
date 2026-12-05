@@ -1,0 +1,178 @@
+/* For Pabor design tokens. status: items marked "proposed" are new; all others are taken from the wireframes. */
+:root {
+  /* ===== PALETTE (primitives) ===== */
+  --palette-navy-800: #163F61; /* proposed */
+  --palette-navy-700: #1D507B;
+  --palette-sky-700: #1B6A9C; /* proposed */
+  --palette-sky-500: #46A0D4;
+  --palette-gold-800: #5C3F00;
+  --palette-gold-600: #E0A52B; /* proposed */
+  --palette-gold-500: #F1B539;
+  --palette-gold-300: #E7C970;
+  --palette-gold-100: #FFF3D6;
+  --palette-neutral-900: #10283C;
+  --palette-neutral-700: #4A5F73;
+  --palette-neutral-500: #6C879F; /* proposed */
+  --palette-neutral-400: #7B8FA3; /* proposed */
+  --palette-neutral-300: #8FA9C4;
+  --palette-neutral-200: #C5D5E6;
+  --palette-neutral-100: #E3EEF8;
+  --palette-neutral-50: #F3F7FC;
+  --palette-neutral-0: #FFFFFF;
+  --palette-error-700: #8E1D17; /* proposed */
+  --palette-error-600: #B3261E;
+  --palette-error-100: #FBE3E0;
+  --palette-error-50: #FDF2F0;
+  --palette-success-700: #17653F; /* proposed */
+  --palette-success-600: #1B7A4B; /* proposed */
+  --palette-success-100: #DDF3E7; /* proposed */
+
+  /* ===== SEMANTIC COLOR ===== */
+  --color-primary: var(--palette-navy-700);
+  --color-primary-pressed: var(--palette-navy-800); /* proposed */
+  --color-secondary: var(--palette-sky-500);
+  --color-secondary-text: var(--palette-sky-700); /* proposed */
+  --color-accent: var(--palette-gold-500);
+  --color-accent-pressed: var(--palette-gold-600); /* proposed */
+  --color-success: var(--palette-success-600); /* proposed */
+  --color-success-text: var(--palette-success-700); /* proposed */
+  --color-success-surface: var(--palette-success-100); /* proposed */
+  --color-warning: var(--palette-gold-500);
+  --color-warning-text: var(--palette-gold-800);
+  --color-warning-surface: var(--palette-gold-100);
+  --color-warning-border: var(--palette-gold-300);
+  --color-error: var(--palette-error-600);
+  --color-error-pressed: var(--palette-error-700); /* proposed */
+  --color-error-surface: var(--palette-error-100);
+  --color-error-background: var(--palette-error-50);
+  --color-info: var(--palette-navy-700);
+  --color-info-surface: var(--palette-neutral-100);
+
+  /* ===== SURFACES ===== */
+  --surface-background: var(--palette-neutral-50);
+  --surface-default: var(--palette-neutral-0);
+  --surface-raised: var(--palette-neutral-0); /* proposed */
+  --surface-tint: var(--palette-neutral-100);
+  --surface-brand: var(--palette-navy-700);
+  --surface-accent: var(--palette-gold-500);
+  --surface-disabled: var(--palette-neutral-100); /* proposed */
+  --overlay-scrim: rgba(16, 40, 60, 0.5); /* proposed */
+
+  /* ===== BORDERS ===== */
+  --border-default: var(--palette-neutral-200);
+  --border-control: var(--palette-neutral-500); /* proposed */
+  --border-brand: var(--palette-navy-700);
+  --border-warning: var(--palette-gold-300);
+  --border-focus: var(--palette-navy-700); /* proposed */
+  --border-focus-inverse: var(--palette-gold-500); /* proposed */
+
+  /* ===== TEXT ===== */
+  --text-primary: var(--palette-neutral-900);
+  --text-secondary: var(--palette-neutral-700);
+  --text-disabled: var(--palette-neutral-400); /* proposed */
+  --text-inverse: var(--palette-neutral-0);
+  --text-link: var(--palette-navy-700);
+  --text-on-brand: var(--palette-neutral-0);
+  --text-on-accent: var(--palette-neutral-900);
+  --text-placeholder: var(--palette-neutral-700); /* proposed */
+
+  /* ===== TYPOGRAPHY ===== */
+  --font-family-base: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --type-display-xl-size: 44px;
+  --type-display-xl-weight: 700;
+  --type-display-xl-line-height: 1.1;
+  --type-display-xl-letter-spacing: 0;
+  --type-display-lg-size: 34px;
+  --type-display-lg-weight: 700;
+  --type-display-lg-line-height: 1.1;
+  --type-display-lg-letter-spacing: 0;
+  --type-title-xl-size: 28px;
+  --type-title-xl-weight: 700;
+  --type-title-xl-line-height: 1.15;
+  --type-title-xl-letter-spacing: 0;
+  --type-title-lg-size: 24px;
+  --type-title-lg-weight: 700;
+  --type-title-lg-line-height: 1.2;
+  --type-title-lg-letter-spacing: 0;
+  --type-title-md-size: 22px;
+  --type-title-md-weight: 700;
+  --type-title-md-line-height: 1.2;
+  --type-title-md-letter-spacing: 0;
+  --type-title-sm-size: 20px;
+  --type-title-sm-weight: 700;
+  --type-title-sm-line-height: 1.2;
+  --type-title-sm-letter-spacing: 0;
+  --type-heading-size: 18px;
+  --type-heading-weight: 700;
+  --type-heading-line-height: 1.25;
+  --type-heading-letter-spacing: 0;
+  --type-body-lg-strong-size: 16px;
+  --type-body-lg-strong-weight: 600;
+  --type-body-lg-strong-line-height: 1.3;
+  --type-body-lg-strong-letter-spacing: 0;
+  --type-body-lg-size: 16px;
+  --type-body-lg-weight: 400;
+  --type-body-lg-line-height: 1.35;
+  --type-body-lg-letter-spacing: 0;
+  --type-body-size: 15px;
+  --type-body-weight: 400;
+  --type-body-line-height: 1.35;
+  --type-body-letter-spacing: 0;
+  --type-label-size: 14px;
+  --type-label-weight: 600;
+  --type-label-line-height: 1.3;
+  --type-label-letter-spacing: 0;
+  --type-caption-size: 14px;
+  --type-caption-weight: 400;
+  --type-caption-line-height: 1.4;
+  --type-caption-letter-spacing: 0;
+  --type-chip-size: 13px;
+  --type-chip-weight: 500;
+  --type-chip-line-height: 1.2;
+  --type-chip-letter-spacing: 0;
+  --type-eyebrow-size: 13px;
+  --type-eyebrow-weight: 700;
+  --type-eyebrow-line-height: 1.2;
+  --type-eyebrow-letter-spacing: 0.5px;
+  --type-code-size: 16px;
+  --type-code-weight: 700;
+  --type-code-line-height: 1.2;
+  --type-code-letter-spacing: 1px;
+
+  /* ===== SPACING (4px base) ===== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --layout-screen-margin-x: var(--space-5);
+  --layout-screen-margin-y: var(--space-5);
+  --layout-stack-gap: var(--space-4);
+  --layout-card-padding-sm: var(--space-3);
+  --layout-card-padding-md: var(--space-4);
+  --layout-card-padding-lg: var(--space-5);
+  --layout-card-gap: var(--space-2);
+  --layout-chip-gap: var(--space-2);
+  --layout-touch-target: 44px;
+  --layout-button-height: var(--space-12);
+  --layout-tabbar-height: 68px;
+
+  /* ===== RADIUS ===== */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+  --radius-full: 50%;
+
+  /* ===== ELEVATION ===== */
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px rgba(16,40,60,.08), 0 1px 1px rgba(16,40,60,.06); /* proposed */
+  --elevation-2: 0 4px 12px rgba(16,40,60,.12); /* proposed */
+  --elevation-3: 0 12px 32px rgba(16,40,60,.18); /* proposed */
+}

@@ -1,0 +1,1735 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>For Pabor Design System</title>
+<style>@font-face{font-family:'Fira Sans';font-weight:400;src:url(fonts/FiraSans-Regular.ttf) format('truetype')}@font-face{font-family:'Fira Sans';font-weight:500;src:url(fonts/FiraSans-Medium.ttf) format('truetype')}@font-face{font-family:'Fira Sans';font-weight:600;src:url(fonts/FiraSans-SemiBold.ttf) format('truetype')}@font-face{font-family:'Fira Sans';font-weight:700;src:url(fonts/FiraSans-Bold.ttf) format('truetype')}
+/* For Pabor design tokens. status: items marked "proposed" are new; all others are taken from the wireframes. */
+:root {
+  /* ===== PALETTE (primitives) ===== */
+  --palette-navy-800: #163F61; /* proposed */
+  --palette-navy-700: #1D507B;
+  --palette-sky-700: #1B6A9C; /* proposed */
+  --palette-sky-500: #46A0D4;
+  --palette-gold-800: #5C3F00;
+  --palette-gold-600: #E0A52B; /* proposed */
+  --palette-gold-500: #F1B539;
+  --palette-gold-300: #E7C970;
+  --palette-gold-100: #FFF3D6;
+  --palette-neutral-900: #10283C;
+  --palette-neutral-700: #4A5F73;
+  --palette-neutral-500: #6C879F; /* proposed */
+  --palette-neutral-400: #7B8FA3; /* proposed */
+  --palette-neutral-300: #8FA9C4;
+  --palette-neutral-200: #C5D5E6;
+  --palette-neutral-100: #E3EEF8;
+  --palette-neutral-50: #F3F7FC;
+  --palette-neutral-0: #FFFFFF;
+  --palette-error-700: #8E1D17; /* proposed */
+  --palette-error-600: #B3261E;
+  --palette-error-100: #FBE3E0;
+  --palette-error-50: #FDF2F0;
+  --palette-success-700: #17653F; /* proposed */
+  --palette-success-600: #1B7A4B; /* proposed */
+  --palette-success-100: #DDF3E7; /* proposed */
+
+  /* ===== SEMANTIC COLOR ===== */
+  --color-primary: var(--palette-navy-700);
+  --color-primary-pressed: var(--palette-navy-800); /* proposed */
+  --color-secondary: var(--palette-sky-500);
+  --color-secondary-text: var(--palette-sky-700); /* proposed */
+  --color-accent: var(--palette-gold-500);
+  --color-accent-pressed: var(--palette-gold-600); /* proposed */
+  --color-success: var(--palette-success-600); /* proposed */
+  --color-success-text: var(--palette-success-700); /* proposed */
+  --color-success-surface: var(--palette-success-100); /* proposed */
+  --color-warning: var(--palette-gold-500);
+  --color-warning-text: var(--palette-gold-800);
+  --color-warning-surface: var(--palette-gold-100);
+  --color-warning-border: var(--palette-gold-300);
+  --color-error: var(--palette-error-600);
+  --color-error-pressed: var(--palette-error-700); /* proposed */
+  --color-error-surface: var(--palette-error-100);
+  --color-error-background: var(--palette-error-50);
+  --color-info: var(--palette-navy-700);
+  --color-info-surface: var(--palette-neutral-100);
+
+  /* ===== SURFACES ===== */
+  --surface-background: var(--palette-neutral-50);
+  --surface-default: var(--palette-neutral-0);
+  --surface-raised: var(--palette-neutral-0); /* proposed */
+  --surface-tint: var(--palette-neutral-100);
+  --surface-brand: var(--palette-navy-700);
+  --surface-accent: var(--palette-gold-500);
+  --surface-disabled: var(--palette-neutral-100); /* proposed */
+  --overlay-scrim: rgba(16, 40, 60, 0.5); /* proposed */
+
+  /* ===== BORDERS ===== */
+  --border-default: var(--palette-neutral-200);
+  --border-control: var(--palette-neutral-500); /* proposed */
+  --border-brand: var(--palette-navy-700);
+  --border-warning: var(--palette-gold-300);
+  --border-focus: var(--palette-navy-700); /* proposed */
+  --border-focus-inverse: var(--palette-gold-500); /* proposed */
+
+  /* ===== TEXT ===== */
+  --text-primary: var(--palette-neutral-900);
+  --text-secondary: var(--palette-neutral-700);
+  --text-disabled: var(--palette-neutral-400); /* proposed */
+  --text-inverse: var(--palette-neutral-0);
+  --text-link: var(--palette-navy-700);
+  --text-on-brand: var(--palette-neutral-0);
+  --text-on-accent: var(--palette-neutral-900);
+  --text-placeholder: var(--palette-neutral-700); /* proposed */
+
+  /* ===== TYPOGRAPHY ===== */
+  --font-family-base: 'Fira Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --type-display-xl-size: 44px;
+  --type-display-xl-weight: 700;
+  --type-display-xl-line-height: 1.1;
+  --type-display-xl-letter-spacing: 0;
+  --type-display-lg-size: 34px;
+  --type-display-lg-weight: 700;
+  --type-display-lg-line-height: 1.1;
+  --type-display-lg-letter-spacing: 0;
+  --type-title-xl-size: 28px;
+  --type-title-xl-weight: 700;
+  --type-title-xl-line-height: 1.15;
+  --type-title-xl-letter-spacing: 0;
+  --type-title-lg-size: 24px;
+  --type-title-lg-weight: 700;
+  --type-title-lg-line-height: 1.2;
+  --type-title-lg-letter-spacing: 0;
+  --type-title-md-size: 22px;
+  --type-title-md-weight: 700;
+  --type-title-md-line-height: 1.2;
+  --type-title-md-letter-spacing: 0;
+  --type-title-sm-size: 20px;
+  --type-title-sm-weight: 700;
+  --type-title-sm-line-height: 1.2;
+  --type-title-sm-letter-spacing: 0;
+  --type-heading-size: 18px;
+  --type-heading-weight: 700;
+  --type-heading-line-height: 1.25;
+  --type-heading-letter-spacing: 0;
+  --type-body-lg-strong-size: 16px;
+  --type-body-lg-strong-weight: 600;
+  --type-body-lg-strong-line-height: 1.3;
+  --type-body-lg-strong-letter-spacing: 0;
+  --type-body-lg-size: 16px;
+  --type-body-lg-weight: 400;
+  --type-body-lg-line-height: 1.35;
+  --type-body-lg-letter-spacing: 0;
+  --type-body-size: 15px;
+  --type-body-weight: 400;
+  --type-body-line-height: 1.35;
+  --type-body-letter-spacing: 0;
+  --type-label-size: 14px;
+  --type-label-weight: 600;
+  --type-label-line-height: 1.3;
+  --type-label-letter-spacing: 0;
+  --type-caption-size: 14px;
+  --type-caption-weight: 400;
+  --type-caption-line-height: 1.4;
+  --type-caption-letter-spacing: 0;
+  --type-chip-size: 13px;
+  --type-chip-weight: 500;
+  --type-chip-line-height: 1.2;
+  --type-chip-letter-spacing: 0;
+  --type-eyebrow-size: 13px;
+  --type-eyebrow-weight: 700;
+  --type-eyebrow-line-height: 1.2;
+  --type-eyebrow-letter-spacing: 0.5px;
+  --type-code-size: 16px;
+  --type-code-weight: 700;
+  --type-code-line-height: 1.2;
+  --type-code-letter-spacing: 1px;
+
+  /* ===== SPACING (4px base) ===== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --layout-screen-margin-x: var(--space-5);
+  --layout-screen-margin-y: var(--space-5);
+  --layout-stack-gap: var(--space-4);
+  --layout-card-padding-sm: var(--space-3);
+  --layout-card-padding-md: var(--space-4);
+  --layout-card-padding-lg: var(--space-5);
+  --layout-card-gap: var(--space-2);
+  --layout-chip-gap: var(--space-2);
+  --layout-touch-target: 44px;
+  --layout-button-height: var(--space-12);
+  --layout-tabbar-height: 68px;
+
+  /* ===== RADIUS ===== */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+  --radius-full: 50%;
+
+  /* ===== ELEVATION ===== */
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px rgba(16,40,60,.08), 0 1px 1px rgba(16,40,60,.06); /* proposed */
+  --elevation-2: 0 4px 12px rgba(16,40,60,.12); /* proposed */
+  --elevation-3: 0 12px 32px rgba(16,40,60,.18); /* proposed */
+}
+
+/* For Pabor components. Requires tokens.css. States marked proposed are not shown in the wireframes. */
+.fp-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);box-sizing:border-box;min-height:var(--layout-button-height);padding:0 var(--space-4);border:1.5px solid transparent;border-radius:var(--radius-md);font:var(--type-body-lg-strong-weight) var(--type-body-lg-strong-size)/var(--type-body-lg-strong-line-height) var(--font-family-base);text-decoration:none;cursor:pointer}
+.fp-btn--sm{min-height:var(--layout-touch-target);font-size:15px}
+.fp-btn--primary{background:var(--surface-accent);color:var(--text-on-accent)}
+.fp-btn--navy{background:var(--surface-brand);color:var(--text-on-brand)}
+.fp-btn--secondary{background:var(--surface-default);color:var(--text-link);border-color:var(--border-brand)}
+.fp-btn--danger{background:var(--color-error);color:var(--text-inverse)}
+.fp-btn--ghost{background:transparent;color:var(--text-link);text-decoration:underline}
+.fp-btn--primary:active,.fp-btn--primary.is-pressed{background:var(--color-accent-pressed)}          /* proposed */
+.fp-btn--navy:active,.fp-btn--navy.is-pressed{background:var(--color-primary-pressed)}              /* proposed */
+.fp-btn--secondary:active,.fp-btn--secondary.is-pressed{background:var(--surface-tint)}             /* proposed */
+.fp-btn--danger:active,.fp-btn--danger.is-pressed{background:var(--color-error-pressed)}            /* proposed */
+.fp-btn--ghost:active,.fp-btn--ghost.is-pressed{background:var(--surface-tint)}                     /* proposed */
+.fp-btn:focus-visible,.fp-btn.is-focus,.fp-chip-filter:focus-visible,.fp-card--link:focus-visible{outline:3px solid var(--border-focus);outline-offset:2px} /* proposed */
+.fp-btn--navy:focus-visible,.fp-btn--navy.is-focus,.fp-btn--danger:focus-visible,.fp-btn--danger.is-focus{outline-color:var(--border-focus-inverse)}
+.fp-btn:disabled,.fp-btn.is-disabled{background:var(--surface-disabled);color:var(--text-disabled);border-color:var(--border-default);cursor:not-allowed;text-decoration:none} /* proposed */
+.fp-chip{display:inline-flex;align-items:center;border-radius:var(--radius-pill);padding:var(--space-1) var(--space-3);font:var(--type-chip-weight) var(--type-chip-size)/var(--type-chip-line-height) var(--font-family-base);white-space:nowrap}
+.fp-chip--verified{background:var(--color-info-surface);color:var(--color-info)}
+.fp-chip--highlight{background:var(--color-warning-surface);color:var(--color-warning-text)}
+.fp-chip--plain{background:var(--surface-default);color:var(--text-primary);border:1px solid var(--border-control)}
+.fp-chip--danger{background:var(--color-error-surface);color:var(--color-error)}
+.fp-chip--success{background:var(--color-success-surface);color:var(--color-success-text)}   /* proposed */
+.fp-chip-filter{min-height:var(--layout-touch-target);padding:0 var(--space-4);border-radius:var(--radius-pill);border:1.5px solid var(--border-control);background:var(--surface-default);color:var(--text-link);font:600 15px var(--font-family-base);cursor:pointer}
+.fp-chip-filter[aria-pressed="true"],.fp-chip-filter.is-selected{background:var(--surface-brand);border-color:var(--surface-brand);color:var(--text-on-brand)}
+.fp-chip-filter:active,.fp-chip-filter.is-pressed{background:var(--surface-tint)}                /* proposed */
+.fp-chip-filter:disabled,.fp-chip-filter.is-disabled{background:var(--surface-disabled);color:var(--text-disabled);border-color:var(--border-default);cursor:not-allowed} /* proposed */
+.fp-card{display:flex;flex-direction:column;gap:var(--layout-card-gap);box-sizing:border-box;padding:var(--layout-card-padding-md);background:var(--surface-default);border:1px solid var(--border-default);border-radius:var(--radius-lg)}
+.fp-card--sm{padding:var(--layout-card-padding-sm)}
+.fp-card--tint{background:var(--surface-tint)}
+.fp-card--warning{background:var(--color-warning-surface);border-color:var(--color-warning-border)}
+.fp-card--selectable{padding:var(--layout-card-padding-lg);border:1.5px solid var(--border-brand)}
+.fp-card--hero{padding:var(--layout-card-padding-lg);background:var(--surface-brand);color:var(--text-on-brand);border-color:transparent;border-radius:var(--radius-xl)}
+.fp-card--raised{box-shadow:var(--elevation-1)}                                               /* proposed */
+.fp-card--link:active,.fp-card--link.is-pressed{background:var(--surface-background)}        /* proposed */
+.fp-card.is-disabled{background:var(--surface-disabled);color:var(--text-disabled)}           /* proposed */
+
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--surface-background);color:var(--text-primary);font:400 16px/1.5 var(--font-family-base)}
+.shell{display:flex;gap:32px;max-width:1280px;margin:0 auto;padding:24px 20px 80px}
+aside{flex:none;width:200px;position:sticky;top:20px;align-self:flex-start;display:flex;flex-direction:column;gap:2px}
+aside a{display:block;padding:10px 12px;border-radius:10px;color:var(--text-secondary);text-decoration:none;font-weight:500;font-size:15px}
+aside a:hover{background:var(--surface-tint);color:var(--text-link)}
+main{flex:1;min-width:0}
+header.hero{background:var(--surface-brand);color:var(--text-on-brand);border-radius:20px;padding:28px;margin-bottom:28px}
+header.hero h1{margin:0 0 8px;font-size:34px;line-height:1.1}
+header.hero p{margin:0;font-size:17px;max-width:60ch}
+.legend{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;align-items:center;font-size:14px}
+section{margin-bottom:56px;scroll-margin-top:16px}
+h2{font-size:28px;line-height:1.15;margin:0 0 8px;color:var(--text-link)}
+h3{font-size:18px;margin:28px 0 10px;color:var(--text-link)}
+.lead{margin:0 0 16px;max-width:80ch}
+.note{font-size:14px;color:var(--text-secondary);max-width:90ch}
+.tw{overflow-x:auto;background:var(--surface-default);border:1px solid var(--border-default);border-radius:14px;margin:8px 0 16px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{text-align:left;padding:10px 12px;background:var(--surface-tint);font-weight:600;white-space:nowrap}
+td{padding:10px 12px;border-top:1px solid var(--border-default);vertical-align:middle}
+code{font:500 13px ui-monospace,Menlo,Consolas,monospace;background:var(--surface-tint);padding:1px 6px;border-radius:6px}
+.m{color:var(--text-secondary);font-size:12.5px}
+.sw{display:inline-block;border-radius:8px;border:1px solid rgba(16,40,60,.25);vertical-align:middle}
+.tx{display:inline-grid;place-items:center;width:44px;height:36px;border-radius:8px;font-weight:700;border:1px solid var(--border-default)}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.tag-u{background:var(--color-info-surface);color:var(--color-info)}.tag-p{background:var(--color-warning-surface);color:var(--color-warning-text)}
+.v{font-weight:700;white-space:nowrap}.ok{color:var(--color-success-text)}.no{color:var(--color-error)}.ex{color:var(--text-secondary)}
+.pair{display:inline-grid;place-items:center;width:48px;height:34px;border-radius:8px;font-weight:700;font-size:15px}
+.bar{display:block;height:12px;background:var(--surface-brand);border-radius:6px}
+.rad{display:block;width:56px;height:40px;background:var(--surface-tint);border:2px solid var(--surface-brand)}
+.el{display:block;width:80px;height:44px;border-radius:12px;background:#fff}
+.ddw{display:grid;gap:16px}.dd{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.do,.dont{border-radius:14px;padding:14px;background:var(--surface-default);display:flex;flex-direction:column;gap:12px}
+.do{border:2px solid var(--color-success)}.dont{border:2px dashed var(--color-error)}
+.lab{font-weight:600;font-size:14px}.do .lab{color:var(--color-success-text)}.dont .lab{color:var(--color-error)}
+.code{position:relative}.code pre{margin:0;max-height:420px;overflow:auto;background:var(--palette-neutral-900);color:#E3EEF8;border-radius:14px;padding:16px;font:13px/1.5 ui-monospace,Menlo,Consolas,monospace}
+.copy{position:absolute;top:10px;right:10px;z-index:1}
+@media(max-width:860px){aside{display:none}.shell{padding:16px}.dd{grid-template-columns:1fr}}
+</style></head><body>
+<div class="shell"><aside aria-label="Sections"><a href="#color">1 Color</a><a href="#surfaces">2 Surfaces & text</a><a href="#contrast">3 Contrast</a><a href="#type">4 Typography</a><a href="#space">5 Spacing</a><a href="#radius">6 Radius</a><a href="#elevation">7 Elevation</a><a href="#components">8 Components</a><a href="#dos">9 Dos & don’ts</a><a href="#audit">10 Screen audit</a><a href="#code">11 Code</a></aside><main>
+<header class="hero"><h1>For Pabor Design System</h1><p>Tokens, contrast checks and components extracted from the 26 wireframe screens. Navy, sky and gold come from the logo; type is Fira Sans.</p>
+<div class="legend"><span class="tag tag-u">Used</span> appears in the screens <span class="tag tag-p">Proposed</span> new, needs sign-off</div></header>
+<section id="color"><h2>1 · Color tokens</h2><p class="lead">Two layers: a <b>palette</b> (raw hex, named by hue and step) and <b>semantic</b> tokens that components use. Build against semantic tokens only. Hex values for navy, sky and gold are sampled from the logo; the rest come from the wireframes. “Proposed” tokens are new and need your sign-off.</p><h3>Brand roles</h3><div class="tw"><table class=""><thead><tr><th scope="col">Token</th><th scope="col">Swatch</th><th scope="col">Hex</th><th scope="col">Palette ref</th><th scope="col">Status</th><th scope="col">Use</th></tr></thead><tbody><tr><td><code>--color-primary</code></td><td><span class="sw" style="background:#1D507B;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#1D507B</code></td><td><code>navy-700</code></td><td><span class="tag tag-u">Used</span></td><td>Brand, headings, solid buttons, hero card</td></tr><tr><td><code>--color-primary-pressed</code></td><td><span class="sw" style="background:#163F61;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#163F61</code></td><td><code>navy-800</code></td><td><span class="tag tag-p">Proposed</span></td><td>Pressed solid navy</td></tr><tr><td><code>--color-secondary</code></td><td><span class="sw" style="background:#46A0D4;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#46A0D4</code></td><td><code>sky-500</code></td><td><span class="tag tag-u">Used</span></td><td>Logo secondary; decorative fills, illustration; never text</td></tr><tr><td><code>--color-secondary-text</code></td><td><span class="sw" style="background:#1B6A9C;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#1B6A9C</code></td><td><code>sky-700</code></td><td><span class="tag tag-p">Proposed</span></td><td>Secondary as text/icon on light surfaces</td></tr><tr><td><code>--color-accent</code></td><td><span class="sw" style="background:#F1B539;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#F1B539</code></td><td><code>gold-500</code></td><td><span class="tag tag-u">Used</span></td><td>Primary CTA, selected stars, highlights</td></tr><tr><td><code>--color-accent-pressed</code></td><td><span class="sw" style="background:#E0A52B;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#E0A52B</code></td><td><code>gold-600</code></td><td><span class="tag tag-p">Proposed</span></td><td>Pressed primary CTA</td></tr></tbody></table></div><h3>Neutral scale</h3><div class="tw"><table class=""><thead><tr><th scope="col">Token</th><th scope="col">Swatch</th><th scope="col">Hex</th><th scope="col">Status</th><th scope="col">Use</th></tr></thead><tbody><tr><td><code>--palette-neutral-900</code></td><td><span class="sw" style="background:#10283C;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#10283C</code></td><td><span class="tag tag-u">Used</span></td><td>Ink: primary text</td></tr><tr><td><code>--palette-neutral-700</code></td><td><span class="sw" style="background:#4A5F73;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#4A5F73</code></td><td><span class="tag tag-u">Used</span></td><td>Secondary text</td></tr><tr><td><code>--palette-neutral-500</code></td><td><span class="sw" style="background:#6C879F;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#6C879F</code></td><td><span class="tag tag-p">Proposed</span></td><td>Control borders (replaces neutral-300 for inputs/chips)</td></tr><tr><td><code>--palette-neutral-400</code></td><td><span class="sw" style="background:#7B8FA3;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#7B8FA3</code></td><td><span class="tag tag-p">Proposed</span></td><td>Disabled text</td></tr><tr><td><code>--palette-neutral-300</code></td><td><span class="sw" style="background:#8FA9C4;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#8FA9C4</code></td><td><span class="tag tag-u">Used</span></td><td>Decorative dashed borders, placeholders (not for controls)</td></tr><tr><td><code>--palette-neutral-200</code></td><td><span class="sw" style="background:#C5D5E6;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#C5D5E6</code></td><td><span class="tag tag-u">Used</span></td><td>Card and divider borders</td></tr><tr><td><code>--palette-neutral-100</code></td><td><span class="sw" style="background:#E3EEF8;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#E3EEF8</code></td><td><span class="tag tag-u">Used</span></td><td>Tint surface, info chips, tracks</td></tr><tr><td><code>--palette-neutral-50</code></td><td><span class="sw" style="background:#F3F7FC;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#F3F7FC</code></td><td><span class="tag tag-u">Used</span></td><td>App background</td></tr><tr><td><code>--palette-neutral-0</code></td><td><span class="sw" style="background:#FFFFFF;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#FFFFFF</code></td><td><span class="tag tag-u">Used</span></td><td>Card surface</td></tr></tbody></table></div><h3>Semantic (success, warning, error, info)</h3><p>Warning, error and info are taken from the screens (warning = gold surface with brown text; error = emergency red; info = pale-blue card with navy text). <b>Success is not in the screens</b> (the original plan had a green brand, replaced by the logo colors), so it is proposed.</p><div class="tw"><table class=""><thead><tr><th scope="col">Token</th><th scope="col">Swatch</th><th scope="col">Hex</th><th scope="col">Palette ref</th><th scope="col">Status</th><th scope="col">Use</th></tr></thead><tbody><tr><td><code>--color-success</code></td><td><span class="sw" style="background:#1B7A4B;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#1B7A4B</code></td><td><code>success-600</code></td><td><span class="tag tag-p">Proposed</span></td><td>Success icon/border</td></tr><tr><td><code>--color-success-text</code></td><td><span class="sw" style="background:#17653F;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#17653F</code></td><td><code>success-700</code></td><td><span class="tag tag-p">Proposed</span></td><td>Success text</td></tr><tr><td><code>--color-success-surface</code></td><td><span class="sw" style="background:#DDF3E7;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#DDF3E7</code></td><td><code>success-100</code></td><td><span class="tag tag-p">Proposed</span></td><td>Success banner / "Done" chip</td></tr><tr><td><code>--color-warning</code></td><td><span class="sw" style="background:#F1B539;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#F1B539</code></td><td><code>gold-500</code></td><td><span class="tag tag-u">Used</span></td><td>Warning accent (urgent, priority fee)</td></tr><tr><td><code>--color-warning-text</code></td><td><span class="sw" style="background:#5C3F00;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#5C3F00</code></td><td><code>gold-800</code></td><td><span class="tag tag-u">Used</span></td><td>Warning text</td></tr><tr><td><code>--color-warning-surface</code></td><td><span class="sw" style="background:#FFF3D6;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#FFF3D6</code></td><td><code>gold-100</code></td><td><span class="tag tag-u">Used</span></td><td>Warning card, "Taga-suyo" panel, gold chip</td></tr><tr><td><code>--color-warning-border</code></td><td><span class="sw" style="background:#E7C970;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#E7C970</code></td><td><code>gold-300</code></td><td><span class="tag tag-u">Used</span></td><td>Warning card border</td></tr><tr><td><code>--color-error</code></td><td><span class="sw" style="background:#B3261E;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#B3261E</code></td><td><code>error-600</code></td><td><span class="tag tag-u">Used</span></td><td>Emergency button, error text</td></tr><tr><td><code>--color-error-pressed</code></td><td><span class="sw" style="background:#8E1D17;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#8E1D17</code></td><td><code>error-700</code></td><td><span class="tag tag-p">Proposed</span></td><td>Pressed error</td></tr><tr><td><code>--color-error-surface</code></td><td><span class="sw" style="background:#FBE3E0;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#FBE3E0</code></td><td><code>error-100</code></td><td><span class="tag tag-u">Used</span></td><td>Error chip, ✕ marker</td></tr><tr><td><code>--color-error-background</code></td><td><span class="sw" style="background:#FDF2F0;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#FDF2F0</code></td><td><code>error-50</code></td><td><span class="tag tag-u">Used</span></td><td>Emergency screen background</td></tr><tr><td><code>--color-info</code></td><td><span class="sw" style="background:#1D507B;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#1D507B</code></td><td><code>navy-700</code></td><td><span class="tag tag-u">Used</span></td><td>Info text/icon (verified chips, notes)</td></tr><tr><td><code>--color-info-surface</code></td><td><span class="sw" style="background:#E3EEF8;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#E3EEF8</code></td><td><code>neutral-100</code></td><td><span class="tag tag-u">Used</span></td><td>Info card, "Verified" chip</td></tr></tbody></table></div><h3>Other palette steps</h3><div class="tw"><table class=""><thead><tr><th scope="col">Token</th><th scope="col">Swatch</th><th scope="col">Hex</th><th scope="col">Status</th><th scope="col">Use</th></tr></thead><tbody><tr><td><code>--palette-navy-800</code></td><td><span class="sw" style="background:#163F61;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#163F61</code></td><td><span class="tag tag-p">Proposed</span></td><td>Pressed state for navy surfaces</td></tr><tr><td><code>--palette-navy-700</code></td><td><span class="sw" style="background:#1D507B;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#1D507B</code></td><td><span class="tag tag-u">Used</span></td><td>Brand navy (logo pin, headings, links, hero card)</td></tr><tr><td><code>--palette-sky-700</code></td><td><span class="sw" style="background:#1B6A9C;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#1B6A9C</code></td><td><span class="tag tag-p">Proposed</span></td><td>Text-safe sky (links/icons on light surfaces)</td></tr><tr><td><code>--palette-sky-500</code></td><td><span class="sw" style="background:#46A0D4;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#46A0D4</code></td><td><span class="tag tag-u">Used</span></td><td>Brand sky (logo "For"); fills and graphics only</td></tr><tr><td><code>--palette-gold-800</code></td><td><span class="sw" style="background:#5C3F00;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#5C3F00</code></td><td><span class="tag tag-u">Used</span></td><td>Text on gold-100 (gold chip, warning labels)</td></tr><tr><td><code>--palette-gold-600</code></td><td><span class="sw" style="background:#E0A52B;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#E0A52B</code></td><td><span class="tag tag-p">Proposed</span></td><td>Pressed state for accent</td></tr><tr><td><code>--palette-gold-500</code></td><td><span class="sw" style="background:#F1B539;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#F1B539</code></td><td><span class="tag tag-u">Used</span></td><td>Brand gold (primary CTA fill)</td></tr><tr><td><code>--palette-gold-300</code></td><td><span class="sw" style="background:#E7C970;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#E7C970</code></td><td><span class="tag tag-u">Used</span></td><td>Warning card border</td></tr><tr><td><code>--palette-gold-100</code></td><td><span class="sw" style="background:#FFF3D6;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#FFF3D6</code></td><td><span class="tag tag-u">Used</span></td><td>Warning / promo surface</td></tr><tr><td><code>--palette-error-700</code></td><td><span class="sw" style="background:#8E1D17;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#8E1D17</code></td><td><span class="tag tag-p">Proposed</span></td><td>Pressed state for error</td></tr><tr><td><code>--palette-error-600</code></td><td><span class="sw" style="background:#B3261E;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#B3261E</code></td><td><span class="tag tag-u">Used</span></td><td>Emergency / destructive</td></tr><tr><td><code>--palette-error-100</code></td><td><span class="sw" style="background:#FBE3E0;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#FBE3E0</code></td><td><span class="tag tag-u">Used</span></td><td>Error chip and marker fill</td></tr><tr><td><code>--palette-error-50</code></td><td><span class="sw" style="background:#FDF2F0;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#FDF2F0</code></td><td><span class="tag tag-u">Used</span></td><td>Emergency screen background</td></tr><tr><td><code>--palette-success-700</code></td><td><span class="sw" style="background:#17653F;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#17653F</code></td><td><span class="tag tag-p">Proposed</span></td><td>Success text</td></tr><tr><td><code>--palette-success-600</code></td><td><span class="sw" style="background:#1B7A4B;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#1B7A4B</code></td><td><span class="tag tag-p">Proposed</span></td><td>Success icon / border</td></tr><tr><td><code>--palette-success-100</code></td><td><span class="sw" style="background:#DDF3E7;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#DDF3E7</code></td><td><span class="tag tag-p">Proposed</span></td><td>Success surface</td></tr></tbody></table></div></section><section id="surfaces"><h2>2 · Surfaces & text</h2><p class="lead">The app is a pale-blue background with white cards. Raised and overlay layers are not in the screens yet: everything is flat with a 1px border, so they are proposed.</p><h3>Surfaces</h3><div class="tw"><table class=""><thead><tr><th scope="col">Token</th><th scope="col">Swatch</th><th scope="col">Hex</th><th scope="col">Palette ref</th><th scope="col">Status</th><th scope="col">Use</th></tr></thead><tbody><tr><td><code>--surface-background</code></td><td><span class="sw" style="background:#F3F7FC;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#F3F7FC</code></td><td><code>neutral-50</code></td><td><span class="tag tag-u">Used</span></td><td>App background behind cards (every screen)</td></tr><tr><td><code>--surface-default</code></td><td><span class="sw" style="background:#FFFFFF;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#FFFFFF</code></td><td><code>neutral-0</code></td><td><span class="tag tag-u">Used</span></td><td>Cards, inputs, tab bar</td></tr><tr><td><code>--surface-raised</code></td><td><span class="sw" style="background:#FFFFFF;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#FFFFFF</code></td><td><code>neutral-0</code></td><td><span class="tag tag-p">Proposed</span></td><td>Cards that float (sheets, sticky bars): surface-default + elevation-1</td></tr><tr><td><code>--surface-tint</code></td><td><span class="sw" style="background:#E3EEF8;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#E3EEF8</code></td><td><code>neutral-100</code></td><td><span class="tag tag-u">Used</span></td><td>Info cards, tracks, icon wells</td></tr><tr><td><code>--surface-brand</code></td><td><span class="sw" style="background:#1D507B;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#1D507B</code></td><td><code>navy-700</code></td><td><span class="tag tag-u">Used</span></td><td>Hero card, solid navy button, selected chip</td></tr><tr><td><code>--surface-accent</code></td><td><span class="sw" style="background:#F1B539;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#F1B539</code></td><td><code>gold-500</code></td><td><span class="tag tag-u">Used</span></td><td>Primary button</td></tr><tr><td><code>--surface-disabled</code></td><td><span class="sw" style="background:#E3EEF8;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#E3EEF8</code></td><td><code>neutral-100</code></td><td><span class="tag tag-p">Proposed</span></td><td>Disabled controls</td></tr><tr><td><code>--overlay-scrim</code></td><td><span class="sw" style="background:rgba(16,40,60,.5);width:28px;height:28px" aria-hidden="true"></span></td><td><code>rgba(16,40,60,0.5)</code></td><td><code>neutral-900 @ 50%</code></td><td><span class="tag tag-p">Proposed</span></td><td>Behind modals/sheets (neutral-900 @ 50%)</td></tr></tbody></table></div><h3>Borders</h3><div class="tw"><table class=""><thead><tr><th scope="col">Token</th><th scope="col">Swatch</th><th scope="col">Hex</th><th scope="col">Palette ref</th><th scope="col">Status</th><th scope="col">Use</th></tr></thead><tbody><tr><td><code>--border-default</code></td><td><span class="sw" style="background:#C5D5E6;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#C5D5E6</code></td><td><code>neutral-200</code></td><td><span class="tag tag-u">Used</span></td><td>Cards, dividers (decorative)</td></tr><tr><td><code>--border-control</code></td><td><span class="sw" style="background:#6C879F;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#6C879F</code></td><td><code>neutral-500</code></td><td><span class="tag tag-p">Proposed</span></td><td>Inputs, outlined chips, checkboxes. Corrected from neutral-300 (2.4:1)</td></tr><tr><td><code>--border-brand</code></td><td><span class="sw" style="background:#1D507B;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#1D507B</code></td><td><code>navy-700</code></td><td><span class="tag tag-u">Used</span></td><td>Secondary button, selected card/radio</td></tr><tr><td><code>--border-warning</code></td><td><span class="sw" style="background:#E7C970;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#E7C970</code></td><td><code>gold-300</code></td><td><span class="tag tag-u">Used</span></td><td>Warning card</td></tr><tr><td><code>--border-focus</code></td><td><span class="sw" style="background:#1D507B;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#1D507B</code></td><td><code>navy-700</code></td><td><span class="tag tag-p">Proposed</span></td><td>Focus ring on light surfaces</td></tr><tr><td><code>--border-focus-inverse</code></td><td><span class="sw" style="background:#F1B539;width:28px;height:28px" aria-hidden="true"></span></td><td><code>#F1B539</code></td><td><code>gold-500</code></td><td><span class="tag tag-p">Proposed</span></td><td>Focus ring on navy surfaces</td></tr></tbody></table></div><h3>Text roles</h3><div class="tw"><table class=""><thead><tr><th scope="col">Token</th><th scope="col">Sample</th><th scope="col">Hex</th><th scope="col">Palette ref</th><th scope="col">Status</th><th scope="col">Use</th></tr></thead><tbody><tr><td><code>--text-primary</code></td><td><span class="tx" style="color:#10283C;background:#fff">Aa</span></td><td><code>#10283C</code></td><td><code>neutral-900</code></td><td><span class="tag tag-u">Used</span></td><td>Body, titles of list items, button label on gold</td></tr><tr><td><code>--text-secondary</code></td><td><span class="tx" style="color:#4A5F73;background:#fff">Aa</span></td><td><code>#4A5F73</code></td><td><code>neutral-700</code></td><td><span class="tag tag-u">Used</span></td><td>Meta, helper text, inactive tab</td></tr><tr><td><code>--text-disabled</code></td><td><span class="tx" style="color:#7B8FA3;background:#fff">Aa</span></td><td><code>#7B8FA3</code></td><td><code>neutral-400</code></td><td><span class="tag tag-p">Proposed</span></td><td>Disabled labels (WCAG-exempt)</td></tr><tr><td><code>--text-inverse</code></td><td><span class="tx" style="color:#FFFFFF;background:#10283C">Aa</span></td><td><code>#FFFFFF</code></td><td><code>neutral-0</code></td><td><span class="tag tag-u">Used</span></td><td>Text on navy, red, scrim</td></tr><tr><td><code>--text-link</code></td><td><span class="tx" style="color:#1D507B;background:#fff">Aa</span></td><td><code>#1D507B</code></td><td><code>navy-700</code></td><td><span class="tag tag-u">Used</span></td><td>Links, prices, headings (underlined for inline links)</td></tr><tr><td><code>--text-on-brand</code></td><td><span class="tx" style="color:#FFFFFF;background:#10283C">Aa</span></td><td><code>#FFFFFF</code></td><td><code>neutral-0</code></td><td><span class="tag tag-u">Used</span></td><td>Text on surface-brand</td></tr><tr><td><code>--text-on-accent</code></td><td><span class="tx" style="color:#10283C;background:#fff">Aa</span></td><td><code>#10283C</code></td><td><code>neutral-900</code></td><td><span class="tag tag-u">Used</span></td><td>Text on surface-accent</td></tr><tr><td><code>--text-placeholder</code></td><td><span class="tx" style="color:#4A5F73;background:#fff">Aa</span></td><td><code>#4A5F73</code></td><td><code>neutral-700</code></td><td><span class="tag tag-p">Proposed</span></td><td>Input placeholder</td></tr></tbody></table></div></section><section id="contrast"><h2>3 · Contrast (WCAG 2.1 AA)</h2><p class="lead">Every text/surface and UI-boundary pairing in the 26 screens, calculated from the hex values. Requirement: 4.5:1 for text under 24px (or under 18.66px bold), 3:1 for large text and UI components. <b>All 22 text pairings used in the screens pass. 4 UI pairings fail</b> and are corrected below. Two sky pairings are not used in the screens; they are guardrails.</p><div class="tw"><table class="ct"><thead><tr><th scope="col">Sample</th><th scope="col">Foreground</th><th scope="col">Background</th><th scope="col">Ratio</th><th scope="col">Needs</th><th scope="col">Result</th><th scope="col">Where it appears</th></tr></thead><tbody><tr><td><span class="pair" style="color:#10283C;background:#FFFFFF;">Aa</span></td><td><code>neutral-900</code> <span class="m">#10283C</span></td><td><code>neutral-0</code> <span class="m">#FFFFFF</span></td><td><b>15.10:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Body text in cards, inputs, list rows</td></tr><tr><td><span class="pair" style="color:#10283C;background:#F3F7FC;">Aa</span></td><td><code>neutral-900</code> <span class="m">#10283C</span></td><td><code>neutral-50</code> <span class="m">#F3F7FC</span></td><td><b>14.04:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Page text on app background</td></tr><tr><td><span class="pair" style="color:#10283C;background:#E3EEF8;">Aa</span></td><td><code>neutral-900</code> <span class="m">#10283C</span></td><td><code>neutral-100</code> <span class="m">#E3EEF8</span></td><td><b>12.84:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Info cards (Offers summary, Prohibited “Allowed”)</td></tr><tr><td><span class="pair" style="color:#10283C;background:#FFF3D6;">Aa</span></td><td><code>neutral-900</code> <span class="m">#10283C</span></td><td><code>gold-100</code> <span class="m">#FFF3D6</span></td><td><b>13.69:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Home promo strip, warning banners, TaskDetail safety card</td></tr><tr><td><span class="pair" style="color:#10283C;background:#F1B539;">Aa</span></td><td><code>neutral-900</code> <span class="m">#10283C</span></td><td><code>gold-500</code> <span class="m">#F1B539</span></td><td><b>8.20:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Primary button label</td></tr><tr><td><span class="pair" style="color:#10283C;background:#FDF2F0;">Aa</span></td><td><code>neutral-900</code> <span class="m">#10283C</span></td><td><code>error-50</code> <span class="m">#FDF2F0</span></td><td><b>13.76:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Emergency screen body copy</td></tr><tr><td><span class="pair" style="color:#1D507B;background:#FFFFFF;">Aa</span></td><td><code>navy-700</code> <span class="m">#1D507B</span></td><td><code>neutral-0</code> <span class="m">#FFFFFF</span></td><td><b>8.45:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Prices, headings, links, secondary button label</td></tr><tr><td><span class="pair" style="color:#1D507B;background:#F3F7FC;">Aa</span></td><td><code>navy-700</code> <span class="m">#1D507B</span></td><td><code>neutral-50</code> <span class="m">#F3F7FC</span></td><td><b>7.85:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Page H1 (all screens)</td></tr><tr><td><span class="pair" style="color:#1D507B;background:#E3EEF8;">Aa</span></td><td><code>navy-700</code> <span class="m">#1D507B</span></td><td><code>neutral-100</code> <span class="m">#E3EEF8</span></td><td><b>7.18:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>“Verified” chip, step number badges</td></tr><tr><td><span class="pair" style="color:#1D507B;background:#FFF3D6;">Aa</span></td><td><code>navy-700</code> <span class="m">#1D507B</span></td><td><code>gold-100</code> <span class="m">#FFF3D6</span></td><td><b>7.66:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Chevron on promo strip</td></tr><tr><td><span class="pair" style="color:#4A5F73;background:#FFFFFF;">Aa</span></td><td><code>neutral-700</code> <span class="m">#4A5F73</span></td><td><code>neutral-0</code> <span class="m">#FFFFFF</span></td><td><b>6.61:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Meta text on cards, inactive tab labels</td></tr><tr><td><span class="pair" style="color:#4A5F73;background:#F3F7FC;">Aa</span></td><td><code>neutral-700</code> <span class="m">#4A5F73</span></td><td><code>neutral-50</code> <span class="m">#F3F7FC</span></td><td><b>6.15:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Subtitles under H1, helper text</td></tr><tr><td><span class="pair" style="color:#4A5F73;background:#E3EEF8;">Aa</span></td><td><code>neutral-700</code> <span class="m">#4A5F73</span></td><td><code>neutral-100</code> <span class="m">#E3EEF8</span></td><td><b>5.62:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Meta text inside info cards</td></tr><tr><td><span class="pair" style="color:#4A5F73;background:#FFF3D6;">Aa</span></td><td><code>neutral-700</code> <span class="m">#4A5F73</span></td><td><code>gold-100</code> <span class="m">#FFF3D6</span></td><td><b>6.00:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Meta text in warning cards</td></tr><tr><td><span class="pair" style="color:#4A5F73;background:#FDF2F0;">Aa</span></td><td><code>neutral-700</code> <span class="m">#4A5F73</span></td><td><code>error-50</code> <span class="m">#FDF2F0</span></td><td><b>6.03:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Emergency “What happens” list</td></tr><tr><td><span class="pair" style="color:#FFFFFF;background:#1D507B;">Aa</span></td><td><code>neutral-0</code> <span class="m">#FFFFFF</span></td><td><code>navy-700</code> <span class="m">#1D507B</span></td><td><b>8.45:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Solid navy button, selected chip, hero card, selected tab chip</td></tr><tr><td><span class="pair" style="color:#FFFFFF;background:#B3261E;">Aa</span></td><td><code>neutral-0</code> <span class="m">#FFFFFF</span></td><td><code>error-600</code> <span class="m">#B3261E</span></td><td><b>6.54:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Emergency / danger button</td></tr><tr><td><span class="pair" style="color:#5C3F00;background:#FFF3D6;">Aa</span></td><td><code>gold-800</code> <span class="m">#5C3F00</span></td><td><code>gold-100</code> <span class="m">#FFF3D6</span></td><td><b>8.79:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Gold chip (“Top Rated”, “Urgent”), TAGA-SUYO eyebrow</td></tr><tr><td><span class="pair" style="color:#B3261E;background:#F3F7FC;">Aa</span></td><td><code>error-600</code> <span class="m">#B3261E</span></td><td><code>neutral-50</code> <span class="m">#F3F7FC</span></td><td><b>6.08:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Chat “Emergency” link</td></tr><tr><td><span class="pair" style="color:#B3261E;background:#FBE3E0;">Aa</span></td><td><code>error-600</code> <span class="m">#B3261E</span></td><td><code>error-100</code> <span class="m">#FBE3E0</span></td><td><b>5.34:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>✕ markers on Prohibited, danger chip</td></tr><tr><td><span class="pair" style="color:#2F5D86;background:#E0ECF7;">Aa</span></td><td><code>custom #2F5D86</code> <span class="m">#2F5D86</span></td><td><code>hatch #E0ECF7</code> <span class="m">#E0ECF7</span></td><td><b>5.78:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Placeholder-box labels (“Live location map”)</td></tr><tr><td><span class="pair" style="color:#4A5F73;background:#FFFFFF;">Aa</span></td><td><code>neutral-700 (proposed placeholder)</code> <span class="m">#4A5F73</span></td><td><code>neutral-0</code> <span class="m">#FFFFFF</span></td><td><b>6.61:1</b></td><td>4.5:1 text</td><td><span class="v ok">✓ Pass</span></td><td>Input placeholder (proposed token)</td></tr><tr><td><span class="pair" style="color:#8FA9C4;background:#FFFFFF;border:3px solid #8FA9C4;">▭</span></td><td><code>neutral-300</code> <span class="m">#8FA9C4</span></td><td><code>neutral-0</code> <span class="m">#FFFFFF</span></td><td><b>2.43:1</b></td><td>3:1 UI</td><td><span class="v no">✗ Fail</span></td><td>Input, outlined-chip and OTP-box borders</td></tr><tr><td><span class="pair" style="color:#8FA9C4;background:#F3F7FC;border:3px solid #8FA9C4;">▭</span></td><td><code>neutral-300</code> <span class="m">#8FA9C4</span></td><td><code>neutral-50</code> <span class="m">#F3F7FC</span></td><td><b>2.26:1</b></td><td>3:1 UI</td><td><span class="v no">✗ Fail</span></td><td>Outlined chips on app background (filters)</td></tr><tr><td><span class="pair" style="color:#1D507B;background:#FFFFFF;border:3px solid #1D507B;">▭</span></td><td><code>navy-700</code> <span class="m">#1D507B</span></td><td><code>neutral-0</code> <span class="m">#FFFFFF</span></td><td><b>8.45:1</b></td><td>3:1 UI</td><td><span class="v ok">✓ Pass</span></td><td>Secondary button border, selected radio, checkbox border</td></tr><tr><td><span class="pair" style="color:#F1B539;background:#FFFFFF;border:3px solid #F1B539;">▭</span></td><td><code>gold-500</code> <span class="m">#F1B539</span></td><td><code>neutral-0</code> <span class="m">#FFFFFF</span></td><td><b>1.84:1</b></td><td>3:1 UI</td><td><span class="v no">✗ Fail</span></td><td>Active tab indicator bar</td></tr><tr><td><span class="pair" style="color:#F1B539;background:#E3EEF8;border:3px solid #F1B539;">▭</span></td><td><code>gold-500</code> <span class="m">#F1B539</span></td><td><code>neutral-100</code> <span class="m">#E3EEF8</span></td><td><b>1.56:1</b></td><td>3:1 UI</td><td><span class="v no">✗ Fail</span></td><td>Wallet progress fill on its track</td></tr><tr><td><span class="pair" style="color:#F1B539;background:#F3F7FC;border:3px solid #F1B539;">▭</span></td><td><code>gold-500</code> <span class="m">#F1B539</span></td><td><code>neutral-50</code> <span class="m">#F3F7FC</span></td><td><b>1.71:1</b></td><td>3:1 UI</td><td><span class="v ex">Exempt</span></td><td>Primary button edge against background (label carries meaning)</td></tr><tr><td><span class="pair" style="color:#C5D5E6;background:#F3F7FC;border:3px solid #C5D5E6;">▭</span></td><td><code>neutral-200</code> <span class="m">#C5D5E6</span></td><td><code>neutral-50</code> <span class="m">#F3F7FC</span></td><td><b>1.39:1</b></td><td>3:1 UI</td><td><span class="v ex">Exempt</span></td><td>Card borders and dividers (decorative)</td></tr><tr><td><span class="pair" style="color:#E7C970;background:#FFF3D6;border:3px solid #E7C970;">▭</span></td><td><code>gold-300</code> <span class="m">#E7C970</span></td><td><code>gold-100</code> <span class="m">#FFF3D6</span></td><td><b>1.47:1</b></td><td>3:1 UI</td><td><span class="v ex">Exempt</span></td><td>Warning card border (decorative)</td></tr><tr><td><span class="pair" style="color:#46A0D4;background:#FFFFFF;">Aa</span></td><td><code>sky-500</code> <span class="m">#46A0D4</span></td><td><code>neutral-0</code> <span class="m">#FFFFFF</span></td><td><b>2.90:1</b></td><td>4.5:1 text</td><td><span class="v no">✗ Fail</span></td><td>Not in screens: sky as text (guardrail check)</td></tr><tr><td><span class="pair" style="color:#FFFFFF;background:#46A0D4;">Aa</span></td><td><code>neutral-0</code> <span class="m">#FFFFFF</span></td><td><code>sky-500</code> <span class="m">#46A0D4</span></td><td><b>2.90:1</b></td><td>4.5:1 text</td><td><span class="v no">✗ Fail</span></td><td>Not in screens: white on sky (guardrail check)</td></tr></tbody></table></div><h3>Corrections for failures</h3><div class="tw"><table class=""><thead><tr><th scope="col">Failing pairing</th><th scope="col">Corrected token</th><th scope="col">New ratio</th><th scope="col">Result</th><th scope="col">What changes</th></tr></thead><tbody><tr><td>neutral-300 border on white / background</td><td><code>neutral-500 → #6C879F</code></td><td><b>3.75:1</b></td><td>✓ Pass</td><td>Use `--border-control` for every input, outlined chip, OTP box and checkbox. neutral-300 stays decorative only (dashed placeholders).</td></tr><tr><td>gold-500 tab indicator on white</td><td><code>navy-700 → #1D507B</code></td><td><b>8.45:1</b></td><td>✓ Pass</td><td>Active tab is already bold + navy text; make the 3px indicator navy too (gold fails 1.84:1).</td></tr><tr><td>gold-500 progress fill on neutral-100 track</td><td><code>navy-700 → #1D507B</code></td><td><b>7.18:1</b></td><td>✓ Pass</td><td>Wallet bonus bar fill becomes navy. Keep gold for fills that carry a text label.</td></tr><tr><td>sky-500 as text (guardrail)</td><td><code>sky-700 → #1B6A9C</code></td><td><b>5.85:1</b></td><td>✓ Pass</td><td>If sky is ever used for text or an icon, use `--color-secondary-text`. White-on-sky (2.9:1) is banned; use ink on sky (5.2:1).</td></tr></tbody></table></div><p class="note"><b>Exempt</b> rows are decorative (card outlines, warning border) or carry meaning through text, so WCAG 1.4.11 does not require 3:1. Disabled controls are also exempt, but <code>--text-disabled</code> is a 3.3:1 grey so they stay legible. Focus rings: navy on white 8.45:1; gold on navy 4.59:1.</p></section><section id="type"><h2>4 · Typography</h2><p class="lead">One typeface: <b>Fira Sans</b> (Regular 400, Medium 500, SemiBold 600, Bold 700), the same family as the logo wordmark. The wireframes used browser-default line height almost everywhere; line heights below are proposed values (feed post text already used 1.35). “Observed” shows the size/weight the screens actually used.</p><div class="tw"><table class=""><thead><tr><th scope="col">Token</th><th scope="col">Size</th><th scope="col">Weight</th><th scope="col">Line height</th><th scope="col">Letter spacing</th><th scope="col">Specimen</th><th scope="col">Where it appears</th><th scope="col">Observed</th></tr></thead><tbody><tr><td><code>display-xl</code></td><td>44px</td><td>700</td><td>1.1</td><td>0</td><td><span style="font:700 30px/1.1 'Fira Sans'">Do me a favor</span></td><td>Counter offer amount</td><td><span class="m">44/700</span></td></tr><tr><td><code>display-lg</code></td><td>34px</td><td>700</td><td>1.1</td><td>0</td><td><span style="font:700 30px/1.1 'Fira Sans'">Do me a favor</span></td><td>Wallet balance</td><td><span class="m">34/700</span></td></tr><tr><td><code>title-xl</code></td><td>28px</td><td>700</td><td>1.15</td><td>0</td><td><span style="font:700 28px/1.15 'Fira Sans'">Do me a favor</span></td><td>Page H1 on every screen, Home greeting, hero card title</td><td><span class="m">27–28/700, 26/700 (hero)</span></td></tr><tr><td><code>title-lg</code></td><td>24px</td><td>700</td><td>1.2</td><td>0</td><td><span style="font:700 24px/1.2 'Fira Sans'">Do me a favor</span></td><td>Profile names, welcome tagline, ServiceRequest</td><td><span class="m">24/600 tagline, 25/700 names</span></td></tr><tr><td><code>title-md</code></td><td>22px</td><td>700</td><td>1.2</td><td>0</td><td><span style="font:700 22px/1.2 'Fira Sans'">Do me a favor</span></td><td>Prices on offers/posts, chat contact name, stat numbers</td><td><span class="m">22/700</span></td></tr><tr><td><code>title-sm</code></td><td>20px</td><td>700</td><td>1.2</td><td>0</td><td><span style="font:700 20px/1.2 'Fira Sans'">Do me a favor</span></td><td>Role-card titles, price on urgent/home cards</td><td><span class="m">20/700</span></td></tr><tr><td><code>heading</code></td><td>18px</td><td>700</td><td>1.25</td><td>0</td><td><span style="font:700 18px/1.25 'Fira Sans'">Do me a favor</span></td><td>Section headings (&quot;Mga serbisyo&quot;, &quot;Reviews&quot;)</td><td><span class="m">18/700</span></td></tr><tr><td><code>body-lg-strong</code></td><td>16px</td><td>600</td><td>1.3</td><td>0</td><td><span style="font:600 16px/1.3 'Fira Sans'">Do me a favor</span></td><td>Buttons, list-row titles, task titles in cards</td><td><span class="m">16/600, 17/700</span></td></tr><tr><td><code>body-lg</code></td><td>16px</td><td>400</td><td>1.35</td><td>0</td><td><span style="font:400 16px/1.35 'Fira Sans'">Do me a favor</span></td><td>Inputs, bubbles, card body, feed post text</td><td><span class="m">16/400</span></td></tr><tr><td><code>body</code></td><td>15px</td><td>400</td><td>1.35</td><td>0</td><td><span style="font:400 15px/1.35 'Fira Sans'">Do me a favor</span></td><td>Key/value rows, helper paragraphs, secondary links</td><td><span class="m">15/400–500</span></td></tr><tr><td><code>label</code></td><td>14px</td><td>600</td><td>1.3</td><td>0</td><td><span style="font:600 14px/1.3 'Fira Sans'">Do me a favor</span></td><td>Field labels</td><td><span class="m">14/600</span></td></tr><tr><td><code>caption</code></td><td>14px</td><td>400</td><td>1.4</td><td>0</td><td><span style="font:400 14px/1.4 'Fira Sans'">Do me a favor</span></td><td>Meta lines, footnotes under totals</td><td><span class="m">14/400</span></td></tr><tr><td><code>chip</code></td><td>13px</td><td>500</td><td>1.2</td><td>0</td><td><span style="font:500 13px/1.2 'Fira Sans'">Do me a favor</span></td><td>Status chips, tab labels, fine print</td><td><span class="m">13/500</span></td></tr><tr><td><code>eyebrow</code></td><td>13px</td><td>700</td><td>1.2</td><td>0.5px</td><td><span style="font:700 13px/1.2 'Fira Sans'">Do me a favor</span></td><td>NAKIKISUYO / TAGA-SUYO labels (uppercase)</td><td><span class="m">13/700 +0.5px</span></td></tr><tr><td><code>code</code></td><td>16px</td><td>700</td><td>1.2</td><td>1px</td><td><span style="font:700 16px/1.2 'Fira Sans'">Do me a favor</span></td><td>Referral code</td><td><span class="m">16/700 +1px</span></td></tr></tbody></table></div><p class="note">Verify that your Fira Sans build includes the peso sign (₱, U+20B1) before shipping; if it does not, the app silently falls back to another font for every price.</p></section><section id="space"><h2>5 · Spacing</h2><p class="lead">4px base unit. The screens use a few off-grid values (6, 10, 14, 18); each snaps to the nearest 4px step.</p><h3>Scale</h3><div class="tw"><table class=""><thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Preview</th><th scope="col">Use</th></tr></thead><tbody><tr><td><code>--space-1</code></td><td>4px</td><td><span class="bar" style="width:4px"></span></td><td>Icon gaps, tight inline</td></tr><tr><td><code>--space-2</code></td><td>8px</td><td><span class="bar" style="width:8px"></span></td><td>Gap inside cards, chip gaps</td></tr><tr><td><code>--space-3</code></td><td>12px</td><td><span class="bar" style="width:12px"></span></td><td>Compact card padding</td></tr><tr><td><code>--space-4</code></td><td>16px</td><td><span class="bar" style="width:16px"></span></td><td>Stack gap, card padding</td></tr><tr><td><code>--space-5</code></td><td>20px</td><td><span class="bar" style="width:20px"></span></td><td>Screen margin, large card padding</td></tr><tr><td><code>--space-6</code></td><td>24px</td><td><span class="bar" style="width:24px"></span></td><td>Section separation</td></tr><tr><td><code>--space-8</code></td><td>32px</td><td><span class="bar" style="width:32px"></span></td><td>Large separation</td></tr><tr><td><code>--space-10</code></td><td>40px</td><td><span class="bar" style="width:40px"></span></td><td>Hero spacing</td></tr><tr><td><code>--space-12</code></td><td>48px</td><td><span class="bar" style="width:48px"></span></td><td>Button height, top offsets</td></tr></tbody></table></div><h3>Layout tokens</h3><div class="tw"><table class=""><thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Where / rule</th></tr></thead><tbody><tr><td><code>--layout-screen-margin-x</code></td><td><code>20px</code></td><td>Left/right padding of every screen (observed 20)</td></tr><tr><td><code>--layout-screen-margin-y</code></td><td><code>20px</code></td><td>Top/bottom screen padding (observed 18, snap to 20)</td></tr><tr><td><code>--layout-stack-gap</code></td><td><code>16px</code></td><td>Vertical gap between blocks on a screen (observed 14, snap to 16)</td></tr><tr><td><code>--layout-card-padding-sm</code></td><td><code>12px</code></td><td>Compact cards: stats, summary (observed 12)</td></tr><tr><td><code>--layout-card-padding-md</code></td><td><code>16px</code></td><td>Default card (observed 14, snap to 16)</td></tr><tr><td><code>--layout-card-padding-lg</code></td><td><code>20px</code></td><td>Selectable/role card, hero card (observed 18–20)</td></tr><tr><td><code>--layout-card-gap</code></td><td><code>8px</code></td><td>Gap between rows inside a card (observed 8)</td></tr><tr><td><code>--layout-chip-gap</code></td><td><code>8px</code></td><td>Gap between chips (observed 6–8)</td></tr><tr><td><code>--layout-touch-target</code></td><td><code>44px</code></td><td>Minimum hit area (every button/chip is 44+)</td></tr><tr><td><code>--layout-button-height</code></td><td><code>48px</code></td><td>Default button</td></tr><tr><td><code>--layout-tabbar-height</code></td><td><code>68px</code></td><td>Bottom tab bar</td></tr></tbody></table></div><div class="tw"><table class=""><thead><tr><th scope="col">Observed in screens</th><th scope="col">Snap to</th></tr></thead><tbody><tr><td>6px (chip gap)</td><td>8px · <code>space-2</code></td></tr><tr><td>10px (inline gaps)</td><td>8px or 12px</td></tr><tr><td>14px (card padding, stack gap)</td><td>16px · <code>space-4</code></td></tr><tr><td>18px (screen top/bottom, role card)</td><td>20px · <code>space-5</code></td></tr></tbody></table></div></section><section id="radius"><h2>6 · Radius</h2><p class="lead">Seven named radii. Off-token values in the screens (16px service grid and chat bubbles, 24px Send button, 5px progress bar) snap to the nearest token.</p><div class="tw"><table class=""><thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Preview</th><th scope="col">Components</th></tr></thead><tbody><tr><td><code>--radius-xs</code></td><td>6px</td><td><span class="rad" style="border-radius:6px"></span></td><td>Checkbox boxes, small progress marks</td></tr><tr><td><code>--radius-sm</code></td><td>10px</td><td><span class="rad" style="border-radius:10px"></span></td><td>OTP boxes, avatar icon wells, inline notices</td></tr><tr><td><code>--radius-md</code></td><td>12px</td><td><span class="rad" style="border-radius:12px"></span></td><td>Buttons, inputs, textareas, placeholders, alerts, segmented controls</td></tr><tr><td><code>--radius-lg</code></td><td>14px</td><td><span class="rad" style="border-radius:14px"></span></td><td>Cards (default, tint, warning, list, role), service grid</td></tr><tr><td><code>--radius-xl</code></td><td>20px</td><td><span class="rad" style="border-radius:20px"></span></td><td>Hero card (“May Pabor Ka Ba?”)</td></tr><tr><td><code>--radius-pill</code></td><td>999px</td><td><span class="rad" style="border-radius:999px"></span></td><td>Chips, filter chips, chat input, Send button</td></tr><tr><td><code>--radius-full</code></td><td>50%</td><td><span class="rad" style="border-radius:50%"></span></td><td>Avatars, radio dots, steppers, step circles, stars</td></tr></tbody></table></div></section><section id="elevation"><h2>7 · Elevation</h2><p class="lead">The wireframes are flat: separation comes from a 1px border and the blue-tinted background. Levels 1–3 are proposed for sheets, modals and sticky bars. Shadow color is neutral-900 so shadows stay blue-tinted.</p><div class="tw"><table class=""><thead><tr><th scope="col">Token</th><th scope="col">Value</th><th scope="col">Preview</th><th scope="col">Usage</th><th scope="col">Status</th></tr></thead><tbody><tr><td><code>--elevation-0</code></td><td><code>none</code></td><td><span class="el" style="box-shadow:none"></span></td><td>All cards in the screens today: flat, 1px border-default</td><td><span class="tag tag-u">Used</span></td></tr><tr><td><code>--elevation-1</code></td><td><code>0 1px 2px rgba(16,40,60,.08), 0 1px 1px rgba(16,40,60,.06)</code></td><td><span class="el" style="box-shadow:0 1px 2px rgba(16,40,60,.08), 0 1px 1px rgba(16,40,60,.06)"></span></td><td>Raised card, sticky action bar, tab bar if content scrolls under it</td><td><span class="tag tag-p">Proposed</span></td></tr><tr><td><code>--elevation-2</code></td><td><code>0 4px 12px rgba(16,40,60,.12)</code></td><td><span class="el" style="box-shadow:0 4px 12px rgba(16,40,60,.12)"></span></td><td>Bottom sheet, dropdown, offer detail pop-up</td><td><span class="tag tag-p">Proposed</span></td></tr><tr><td><code>--elevation-3</code></td><td><code>0 12px 32px rgba(16,40,60,.18)</code></td><td><span class="el" style="box-shadow:0 12px 32px rgba(16,40,60,.18)"></span></td><td>Modal dialog (cancel errand, emergency confirm)</td><td><span class="tag tag-p">Proposed</span></td></tr></tbody></table></div></section><section id="components"><h2>8 · Components</h2><p class="lead">Built only from the tokens above. CSS recipes ship in <code>design-system/components.css</code>. Every state not visible in the wireframes is labeled <span class="tag tag-p">Proposed</span>.</p><h3>Buttons</h3><div class="tw"><table class=""><thead><tr><th scope="col">Variant</th><th scope="col">Default <span class="tag tag-u">Shown</span></th><th scope="col">Pressed <span class="tag tag-p">Proposed</span></th><th scope="col">Focused <span class="tag tag-p">Proposed</span></th><th scope="col">Disabled <span class="tag tag-p">Proposed</span></th></tr></thead><tbody><tr><td><b>Primary (gold)</b><br><span class="m">Post an errand, Accept, Get started</span><br><span class="m">Fill accent, label ink 8.2:1</span></td><td><button class="fp-btn fp-btn--primary">Primary</button></td><td><button class="fp-btn fp-btn--primary is-pressed">Primary</button></td><td><button class="fp-btn fp-btn--primary is-focus">Primary</button></td><td><button class="fp-btn fp-btn--primary" disabled>Primary</button></td></tr><tr><td><b>Solid navy</b><br><span class="m">Post errand ₱60, Pay, Send counter-offer</span><br><span class="m">Fill primary, label white 8.45:1</span></td><td><button class="fp-btn fp-btn--navy">Solid navy</button></td><td><button class="fp-btn fp-btn--navy is-pressed">Solid navy</button></td><td><button class="fp-btn fp-btn--navy is-focus">Solid navy</button></td><td><button class="fp-btn fp-btn--navy" disabled>Solid navy</button></td></tr><tr><td><b>Secondary (outline)</b><br><span class="m">Decline, Counter offer, Share location</span><br><span class="m">White fill, 1.5px navy border</span></td><td><button class="fp-btn fp-btn--secondary">Secondary</button></td><td><button class="fp-btn fp-btn--secondary is-pressed">Secondary</button></td><td><button class="fp-btn fp-btn--secondary is-focus">Secondary</button></td><td><button class="fp-btn fp-btn--secondary" disabled>Secondary</button></td></tr><tr><td><b>Danger</b><br><span class="m">Emergency button</span><br><span class="m">Fill error-600, label white 6.54:1</span></td><td><button class="fp-btn fp-btn--danger">Danger</button></td><td><button class="fp-btn fp-btn--danger is-pressed">Danger</button></td><td><button class="fp-btn fp-btn--danger is-focus">Danger</button></td><td><button class="fp-btn fp-btn--danger" disabled>Danger</button></td></tr><tr><td><b>Ghost</b><br><span class="m">Cancel errand, Report a problem</span><br><span class="m">No fill, underlined navy</span></td><td><button class="fp-btn fp-btn--ghost">Ghost</button></td><td><button class="fp-btn fp-btn--ghost is-pressed">Ghost</button></td><td><button class="fp-btn fp-btn--ghost is-focus">Ghost</button></td><td><button class="fp-btn fp-btn--ghost" disabled>Ghost</button></td></tr></tbody></table></div><div class="tw"><table class=""><thead><tr><th scope="col">Size</th><th scope="col">Height</th><th scope="col">Type</th><th scope="col">Radius</th><th scope="col">Padding</th><th scope="col">Seen in</th></tr></thead><tbody><tr><td>Default (<code>fp-btn</code>)</td><td>48px</td><td>16/600</td><td>radius-md 12px</td><td>0 16px</td><td>All primary actions</td></tr><tr><td>Small (<code>fp-btn--sm</code>)</td><td>44px</td><td>15/600</td><td>radius-md</td><td>0 16px</td><td>Accept on Urgent, post actions, upload</td></tr><tr><td>Emergency (proposed)</td><td>64px</td><td>20/600</td><td>radius-md</td><td>0 16px</td><td>Send emergency alert (screen 12 used a one-off)</td></tr></tbody></table></div><p class="note"><b>Hover</b> in the prototype is a 4% darkening (<code>filter: brightness(.96)</code>) on links, the only interaction state shown. Pressed uses a tokenized darker fill instead. <b>Focus</b>: 3px outline, 2px offset, <code>--border-focus</code> (navy) on light and <code>--border-focus-inverse</code> (gold) on navy and red fills. <b>Disabled</b>: <code>surface-disabled</code> fill, <code>text-disabled</code> label, <code>cursor: not-allowed</code>; explain why in helper text.</p><h3>Chips</h3><div class="tw"><table class=""><thead><tr><th scope="col">Status chip</th><th scope="col">Preview</th><th scope="col">Tokens</th><th scope="col">Where</th></tr></thead><tbody><tr><td><b>Verified</b></td><td><span class="fp-chip fp-chip--verified">Verified</span></td><td>info-surface / info</td><td>Verified, Verified requester, Posted/Open</td></tr><tr><td><b>Highlight</b></td><td><span class="fp-chip fp-chip--highlight">Highlight</span></td><td>warning-surface / warning-text</td><td>Top Rated, Urgent, Fast Responder, Under review</td></tr><tr><td><b>Plain</b></td><td><span class="fp-chip fp-chip--plain">Plain</span></td><td>surface-default / text-primary / border-control</td><td>Queueing, category tags, “View only”</td></tr><tr><td><b>Danger</b></td><td><span class="fp-chip fp-chip--danger">Danger</span></td><td>error-surface / error</td><td>Prohibited marker</td></tr><tr><td><b>Success (proposed)</b></td><td><span class="fp-chip fp-chip--success">Success</span></td><td>success-surface / success-text</td><td>Done, Approved, Request sent</td></tr></tbody></table></div><div class="tw"><table class=""><thead><tr><th scope="col">Filter chip state</th><th scope="col">Preview</th></tr></thead><tbody><tr><td>Unselected · default <span class="tag tag-u">Shown</span></td><td><button class="fp-chip-filter">Near me</button></td></tr><tr><td>Selected <span class="tag tag-u">Shown</span></td><td><button class="fp-chip-filter" aria-pressed="true">All</button></td></tr><tr><td>Pressed <span class="tag tag-p">Proposed</span></td><td><button class="fp-chip-filter is-pressed">Near me</button></td></tr><tr><td>Focused <span class="tag tag-p">Proposed</span></td><td><button class="fp-chip-filter" style="outline:3px solid var(--border-focus);outline-offset:2px">Near me</button></td></tr><tr><td>Disabled <span class="tag tag-p">Proposed</span></td><td><button class="fp-chip-filter" disabled>Near me</button></td></tr></tbody></table></div><p class="note">Two chip families exist in the screens and must stay separate: <b>status chips</b> (13/500, non-interactive) and <b>filter chips</b> (15/600, 44px, interactive: category picker, Now/Book in advance, All/Near me/Highest pay). Status chips have no pressed/focused/disabled states because they are not controls.</p><h3>Cards</h3><div class="tw"><table class=""><thead><tr><th scope="col">Variant</th><th scope="col">Preview</th><th scope="col">Where</th><th scope="col">Tokens</th></tr></thead><tbody><tr><td><b>Default</b></td><td><div class="fp-card" style="max-width:240px"><b style="font-size:16px">Mika R.</b><span style="font-size:14px">4.9 · 38 tasks</span></div></td><td>Offer, list, step and summary cards</td><td>surface-default · border-default 1px · radius-lg · pad 16 (obs. 14) · gap 8</td></tr><tr><td><b>Tint</b></td><td><div class="fp-card fp-card--tint" style="max-width:240px"><b style="font-size:16px">Mika R.</b><span style="font-size:14px">4.9 · 38 tasks</span></div></td><td>Escrow explainer, offers summary, “Allowed” list</td><td>surface-tint</td></tr><tr><td><b>Warning</b></td><td><div class="fp-card fp-card--warning" style="max-width:240px"><b style="font-size:16px">Mika R.</b><span style="font-size:14px">4.9 · 38 tasks</span></div></td><td>Urgent add-on, safety reminder, chat notice</td><td>warning-surface · warning-border</td></tr><tr><td><b>Selectable</b></td><td><div class="fp-card fp-card--selectable" style="max-width:240px"><b style="font-size:16px">Mika R.</b><span style="font-size:14px">4.9 · 38 tasks</span></div></td><td>Choose-role cards</td><td>border-brand 1.5px · pad 20 (obs. 18)</td></tr><tr><td><b>Hero</b></td><td><div class="fp-card fp-card--hero" style="max-width:240px"><b style="font-size:16px">Mika R.</b><span style="font-size:14px">4.9 · 38 tasks</span></div></td><td>“May Pabor Ka Ba?” home banner</td><td>surface-brand · radius-xl · text-on-brand</td></tr><tr><td><b>Raised (proposed)</b></td><td><div class="fp-card fp-card--raised" style="max-width:240px"><b style="font-size:16px">Mika R.</b><span style="font-size:14px">4.9 · 38 tasks</span></div></td><td>Sticky or floating card</td><td>surface-default + elevation-1</td></tr></tbody></table></div><div class="tw"><table class=""><thead><tr><th scope="col">Linked card state</th><th scope="col">Preview</th></tr></thead><tbody><tr><td>Default <span class="tag tag-u">Shown</span></td><td><div class="fp-card fp-card--link" style="max-width:240px;"><b style="font-size:16px">Pharmacy pasabuy</b><span style="font-size:14px">0.8 km · 3 min ago</span></div></td></tr><tr><td>Pressed <span class="tag tag-p">Proposed</span></td><td><div class="fp-card fp-card--link is-pressed" style="max-width:240px;"><b style="font-size:16px">Pharmacy pasabuy</b><span style="font-size:14px">0.8 km · 3 min ago</span></div></td></tr><tr><td>Focused <span class="tag tag-p">Proposed</span></td><td><div class="fp-card fp-card--link" style="max-width:240px;outline:3px solid var(--border-focus);outline-offset:2px"><b style="font-size:16px">Pharmacy pasabuy</b><span style="font-size:14px">0.8 km · 3 min ago</span></div></td></tr><tr><td>Disabled (taken post) <span class="tag tag-p">Proposed</span></td><td><div class="fp-card is-disabled" style="max-width:240px;"><b style="font-size:16px">Pharmacy pasabuy</b><span style="font-size:14px">0.8 km · 3 min ago</span></div></td></tr></tbody></table></div></section><section id="dos"><h2>9 · Dos and don’ts</h2><p class="lead">Eight pairs taken from patterns that actually occur in the screens.</p><div class="ddw"><div class="dd"><div class="do"><div class="lab">✓ Do · Gold is a fill, never text</div><button class="fp-btn fp-btn--primary" style="width:100%">Post an errand</button></div><div class="dont"><div class="lab">✗ Don’t · Gold label on white: 1.84:1</div><div style="font:700 18px Fira Sans;color:var(--color-accent);padding:12px;background:#fff;border:1px solid var(--border-default);border-radius:12px">Post an errand</div></div></div><div class="dd"><div class="do"><div class="lab">✓ Do · One gold action per decision</div><div style="display:flex;gap:8px"><button class="fp-btn fp-btn--secondary" style="flex:1">Counter offer</button><button class="fp-btn fp-btn--primary" style="flex:1">Accept</button></div></div><div class="dont"><div class="lab">✗ Don’t · Two gold buttons compete</div><div style="display:flex;gap:8px"><button class="fp-btn fp-btn--primary" style="flex:1">Counter</button><button class="fp-btn fp-btn--primary" style="flex:1">Accept</button></div></div></div><div class="dd"><div class="do"><div class="lab">✓ Do · Red is for safety and destruction</div><button class="fp-btn fp-btn--danger" style="width:100%">Emergency button</button></div><div class="dont"><div class="lab">✗ Don’t · Red used for a routine “Decline”</div><button class="fp-btn fp-btn--danger" style="width:100%">Decline task</button></div></div><div class="dd"><div class="do"><div class="lab">✓ Do · Prices: navy, bold, right-aligned</div><div class="fp-card" style="flex-direction:row;justify-content:space-between;align-items:center"><span style="font:600 16px Fira Sans">Pharmacy pasabuy</span><span style="font:700 22px Fira Sans;color:var(--text-link)">₱90</span></div></div><div class="dont"><div class="lab">✗ Don’t · Price in thin gold text</div><div class="fp-card" style="flex-direction:row;justify-content:space-between;align-items:center"><span style="font:600 16px Fira Sans">Pharmacy pasabuy</span><span style="font:400 16px Fira Sans;color:var(--color-accent)">₱90</span></div></div></div><div class="dd"><div class="do"><div class="lab">✓ Do · Controls get a 3:1 border</div><div style="border:1px solid var(--border-control);border-radius:12px;background:#fff;padding:14px;font:16px Fira Sans;color:var(--text-secondary)">Session Road, Baguio City</div></div><div class="dont"><div class="lab">✗ Don’t · neutral-300 border: 2.4:1</div><div style="border:1px solid var(--palette-neutral-300);border-radius:12px;background:#fff;padding:14px;font:16px Fira Sans;color:var(--text-secondary)">Session Road, Baguio City</div></div></div><div class="dd"><div class="do"><div class="lab">✓ Do · Keep the feed anonymous</div><div class="fp-card"><div style="display:flex;gap:10px;align-items:center"><span style="border-radius:50%;width:36px;height:36px;display:grid;place-items:center;background:var(--surface-tint);font-weight:700;color:var(--text-link)">?</span><b style="font:600 15px Fira Sans">Anonymous Nakikisuyo #A12</b></div></div></div><div class="dont"><div class="lab">✗ Don’t · Real name before a task is accepted</div><div class="fp-card"><div style="display:flex;gap:10px;align-items:center"><span style="border-radius:50%;width:36px;height:36px;display:grid;place-items:center;background:var(--surface-tint);font-weight:700;color:var(--text-link)">JD</span><b style="font:600 15px Fira Sans">Juan Dela Cruz</b></div></div></div></div><div class="dd"><div class="do"><div class="lab">✓ Do · Notices use the warning surface</div><div class="fp-card fp-card--warning" style="font-size:14px">Keep chat and payments in the app for dispute support.</div></div><div class="dont"><div class="lab">✗ Don’t · Red surface for a routine notice</div><div class="fp-card" style="font-size:14px;background:var(--color-error-surface);border-color:var(--color-error)">Keep chat and payments in the app for dispute support.</div></div></div><div class="dd"><div class="do"><div class="lab">✓ Do · Filters are real 44px buttons</div><div style="display:flex;gap:8px"><button class="fp-chip-filter" aria-pressed="true">All</button><button class="fp-chip-filter">Near me</button></div></div><div class="dont"><div class="lab">✗ Don’t · Static 28px spans that look tappable</div><div style="display:flex;gap:8px"><span class="fp-chip fp-chip--verified">All</span><span class="fp-chip fp-chip--plain">Near me</span></div></div></div></div></section><section id="audit"><h2>10 · Screen audit</h2><p class="lead">Elements that break the system, per screen, with the fix. The most common problems: borders under 3:1, hand-built buttons and chips, custom radios/checkboxes without 44px targets, and off-grid spacing.</p><div class="tw"><table class=""><thead><tr><th scope="col">Screen</th><th scope="col">What breaks the system</th><th scope="col">Fix</th></tr></thead><tbody><tr><td><b>Global · tab bar</b></td><td>Active indicator is gold on white (1.84:1).</td><td>Indicator = <code>surface-brand</code> (8.45:1). Add a shadow only if content scrolls under it.</td></tr><tr><td><b>1 Welcome</b></td><td>Role cards differ in surface with no rule; first card carries a no-op <code>border-left:0</code>; tagline 24/600 is off-scale.</td><td>Both cards use <code>fp-card</code>: Nakikisuyo = default, Taga-suyo = warning variant; tagline → <code>title-lg</code> 24/700.</td></tr><tr><td><b>2 Sign up</b></td><td>OTP boxes are empty divs with a 2.4:1 border; custom checkbox is 22px with no 44px hit area.</td><td>Six real inputs with <code>border-control</code>; wrap checkbox in a 44px-high label row.</td></tr><tr><td><b>3 Verify identity</b></td><td>“Upload clearance” overrides min-height inline; placeholder labels use off-palette #2F5D86.</td><td>Use <code>fp-btn--sm</code>; placeholder text → <code>text-link</code> (7.0:1 on the hatch).</td></tr><tr><td><b>4 Choose role</b></td><td>Selectable cards use 18px padding and 1.5px border as one-offs; no selected state.</td><td><code>fp-card--selectable</code> (pad 20, border-brand); add a selected state (proposed).</td></tr><tr><td><b>5 Home</b></td><td>Service grid radius 16 and padding off-token; icon tiles are empty 34px boxes; promo strip has no border unlike other warning cards.</td><td>Radius → <code>radius-lg</code> 14; 24px icon in a 44px target; promo strip → <code>fp-card--warning</code>.</td></tr><tr><td><b>6 Post an errand</b></td><td>“See tasks that are not allowed” link is 24px high; input borders 2.4:1; urgent card hard-codes #E7C970.</td><td>Link min-height 44px; borders <code>border-control</code>; border → <code>color-warning-border</code>.</td></tr><tr><td><b>7 Prohibited</b></td><td>✕ markers are 13px glyph text in a 22px circle.</td><td>Replace glyph with an SVG icon; keep <code>error-surface / error</code> (5.34:1).</td></tr><tr><td><b>8 Review & pay</b></td><td>Radio buttons are 20px custom circles with no 44px hit area.</td><td>Shared radio component, 44px row, <code>border-brand</code> ring.</td></tr><tr><td><b>9 Offers</b></td><td>Three gold Accept buttons on one screen; taga-suyo name is a link with no link styling.</td><td>Keep one gold CTA per card but add underline/chevron to the name link.</td></tr><tr><td><b>10 Errand in progress</b></td><td>“Share location” is a hand-built button replicating secondary; the ghost link text is long.</td><td>Use <code>fp-btn--secondary</code> with <code>aria-pressed</code>; shorten to “Confirm delivery”.</td></tr><tr><td><b>11 Chat</b></td><td>Message field is a div; bubbles use radius 16 and Send uses 24 (off-token); “Emergency” is a plain red text link.</td><td>Real input; bubbles <code>radius-lg</code>; Send <code>radius-pill</code>; Emergency as <code>fp-btn--danger fp-btn--sm</code>.</td></tr><tr><td><b>12 Emergency</b></td><td>Page background #FDF2F0 is hard-coded; the 64px/20px red button has no token.</td><td><code>color-error-background</code>; add the Emergency size variant.</td></tr><tr><td><b>13 Confirm & rate</b></td><td>Review box border 2.4:1 (stars are fine: navy outline 8.45:1).</td><td>Border → <code>border-control</code>; keep stars as 48px targets.</td></tr><tr><td><b>14 Report a problem</b></td><td>Radios and checkbox are 20–22px custom spans.</td><td>Shared radio/checkbox with 44px rows.</td></tr><tr><td><b>15 Taga-suyo profile</b></td><td>Review rating uses the “★” text glyph (font fallback risk).</td><td>Use the SVG star from screen 13.</td></tr><tr><td><b>16 Urgent board</b></td><td>Filter chips are non-focusable spans; Accept has inline min-width 104px.</td><td><code>fp-chip-filter</code> buttons with <code>aria-pressed</code>; Accept = <code>fp-btn--sm</code> with min-width in the component.</td></tr><tr><td><b>17 Task details</b></td><td>Outlined “Queueing” chip uses the failing border.</td><td><code>fp-chip--plain</code> with <code>border-control</code>.</td></tr><tr><td><b>18 Counter offer</b></td><td>44/700 amount and 56px circle steppers are one-offs.</td><td><code>display-xl</code> token; define <code>icon-button</code> 56px (<code>radius-full</code>).</td></tr><tr><td><b>19 Active task</b></td><td>Primary step button is inline-styled; “Share location” is a dead link here but a toggle on screen 10.</td><td>Use <code>fp-btn--primary</code>; reuse the same Share location toggle.</td></tr><tr><td><b>20 Activity</b></td><td>Filter chips are static spans; list cards have no tap affordance.</td><td>Filter chips as buttons; add a chevron to <code>fp-card--link</code>.</td></tr><tr><td><b>21 Wallet</b></td><td>Bonus progress fill is gold on pale blue (1.56:1).</td><td>Fill <code>surface-brand</code>; keep gold for a “₱50” chip.</td></tr><tr><td><b>22 Account</b></td><td>List card padding “4px 14px” is custom; avatar is a dashed placeholder.</td><td>List-card padding <code>0 16px</code>, 52px rows; real avatar component.</td></tr><tr><td><b>23 Terms</b></td><td>Numbered badges are 24px one-offs.</td><td>Define <code>badge-number</code>: 24px, <code>radius-full</code>, <code>surface-tint</code>.</td></tr><tr><td><b>24 Community feed</b></td><td>Filter chip row is clipped (overflow hidden); anonymous avatar is a text “?”; chips are static.</td><td>Horizontal scroll row of filter chips; SVG person icon; keep Accept as the only gold button.</td></tr><tr><td><b>25 All posts</b></td><td>Search is a div; “Taken” uses the gold highlight chip.</td><td>Real input with <code>border-control</code>; Open = info, Taken = plain, Done = success.</td></tr><tr><td><b>26 Request a service</b></td><td>Send / Send another are inline-styled buttons; success card uses info tint with a gold chip.</td><td><code>fp-btn--navy</code> / <code>--secondary</code>; success card on <code>color-success-surface</code> with <code>fp-chip--success</code>.</td></tr></tbody></table></div></section><section id="code"><h2>11 · Tokens as CSS variables and JSON</h2><p class="lead">The same files ship in the repo under <code>design-system/</code>: <code>tokens.css</code>, <code>tokens.json</code> (W3C design-token format), <code>components.css</code>.</p><h3>tokens.css</h3><div class="code"><button class="fp-btn fp-btn--sm fp-btn--secondary copy" data-t="c1">Copy</button><pre id="c1">/* For Pabor design tokens. status: items marked &quot;proposed&quot; are new; all others are taken from the wireframes. */
+:root {
+  /* ===== PALETTE (primitives) ===== */
+  --palette-navy-800: #163F61; /* proposed */
+  --palette-navy-700: #1D507B;
+  --palette-sky-700: #1B6A9C; /* proposed */
+  --palette-sky-500: #46A0D4;
+  --palette-gold-800: #5C3F00;
+  --palette-gold-600: #E0A52B; /* proposed */
+  --palette-gold-500: #F1B539;
+  --palette-gold-300: #E7C970;
+  --palette-gold-100: #FFF3D6;
+  --palette-neutral-900: #10283C;
+  --palette-neutral-700: #4A5F73;
+  --palette-neutral-500: #6C879F; /* proposed */
+  --palette-neutral-400: #7B8FA3; /* proposed */
+  --palette-neutral-300: #8FA9C4;
+  --palette-neutral-200: #C5D5E6;
+  --palette-neutral-100: #E3EEF8;
+  --palette-neutral-50: #F3F7FC;
+  --palette-neutral-0: #FFFFFF;
+  --palette-error-700: #8E1D17; /* proposed */
+  --palette-error-600: #B3261E;
+  --palette-error-100: #FBE3E0;
+  --palette-error-50: #FDF2F0;
+  --palette-success-700: #17653F; /* proposed */
+  --palette-success-600: #1B7A4B; /* proposed */
+  --palette-success-100: #DDF3E7; /* proposed */
+
+  /* ===== SEMANTIC COLOR ===== */
+  --color-primary: var(--palette-navy-700);
+  --color-primary-pressed: var(--palette-navy-800); /* proposed */
+  --color-secondary: var(--palette-sky-500);
+  --color-secondary-text: var(--palette-sky-700); /* proposed */
+  --color-accent: var(--palette-gold-500);
+  --color-accent-pressed: var(--palette-gold-600); /* proposed */
+  --color-success: var(--palette-success-600); /* proposed */
+  --color-success-text: var(--palette-success-700); /* proposed */
+  --color-success-surface: var(--palette-success-100); /* proposed */
+  --color-warning: var(--palette-gold-500);
+  --color-warning-text: var(--palette-gold-800);
+  --color-warning-surface: var(--palette-gold-100);
+  --color-warning-border: var(--palette-gold-300);
+  --color-error: var(--palette-error-600);
+  --color-error-pressed: var(--palette-error-700); /* proposed */
+  --color-error-surface: var(--palette-error-100);
+  --color-error-background: var(--palette-error-50);
+  --color-info: var(--palette-navy-700);
+  --color-info-surface: var(--palette-neutral-100);
+
+  /* ===== SURFACES ===== */
+  --surface-background: var(--palette-neutral-50);
+  --surface-default: var(--palette-neutral-0);
+  --surface-raised: var(--palette-neutral-0); /* proposed */
+  --surface-tint: var(--palette-neutral-100);
+  --surface-brand: var(--palette-navy-700);
+  --surface-accent: var(--palette-gold-500);
+  --surface-disabled: var(--palette-neutral-100); /* proposed */
+  --overlay-scrim: rgba(16, 40, 60, 0.5); /* proposed */
+
+  /* ===== BORDERS ===== */
+  --border-default: var(--palette-neutral-200);
+  --border-control: var(--palette-neutral-500); /* proposed */
+  --border-brand: var(--palette-navy-700);
+  --border-warning: var(--palette-gold-300);
+  --border-focus: var(--palette-navy-700); /* proposed */
+  --border-focus-inverse: var(--palette-gold-500); /* proposed */
+
+  /* ===== TEXT ===== */
+  --text-primary: var(--palette-neutral-900);
+  --text-secondary: var(--palette-neutral-700);
+  --text-disabled: var(--palette-neutral-400); /* proposed */
+  --text-inverse: var(--palette-neutral-0);
+  --text-link: var(--palette-navy-700);
+  --text-on-brand: var(--palette-neutral-0);
+  --text-on-accent: var(--palette-neutral-900);
+  --text-placeholder: var(--palette-neutral-700); /* proposed */
+
+  /* ===== TYPOGRAPHY ===== */
+  --font-family-base: &#x27;Fira Sans&#x27;, system-ui, -apple-system, &#x27;Segoe UI&#x27;, sans-serif;
+  --type-display-xl-size: 44px;
+  --type-display-xl-weight: 700;
+  --type-display-xl-line-height: 1.1;
+  --type-display-xl-letter-spacing: 0;
+  --type-display-lg-size: 34px;
+  --type-display-lg-weight: 700;
+  --type-display-lg-line-height: 1.1;
+  --type-display-lg-letter-spacing: 0;
+  --type-title-xl-size: 28px;
+  --type-title-xl-weight: 700;
+  --type-title-xl-line-height: 1.15;
+  --type-title-xl-letter-spacing: 0;
+  --type-title-lg-size: 24px;
+  --type-title-lg-weight: 700;
+  --type-title-lg-line-height: 1.2;
+  --type-title-lg-letter-spacing: 0;
+  --type-title-md-size: 22px;
+  --type-title-md-weight: 700;
+  --type-title-md-line-height: 1.2;
+  --type-title-md-letter-spacing: 0;
+  --type-title-sm-size: 20px;
+  --type-title-sm-weight: 700;
+  --type-title-sm-line-height: 1.2;
+  --type-title-sm-letter-spacing: 0;
+  --type-heading-size: 18px;
+  --type-heading-weight: 700;
+  --type-heading-line-height: 1.25;
+  --type-heading-letter-spacing: 0;
+  --type-body-lg-strong-size: 16px;
+  --type-body-lg-strong-weight: 600;
+  --type-body-lg-strong-line-height: 1.3;
+  --type-body-lg-strong-letter-spacing: 0;
+  --type-body-lg-size: 16px;
+  --type-body-lg-weight: 400;
+  --type-body-lg-line-height: 1.35;
+  --type-body-lg-letter-spacing: 0;
+  --type-body-size: 15px;
+  --type-body-weight: 400;
+  --type-body-line-height: 1.35;
+  --type-body-letter-spacing: 0;
+  --type-label-size: 14px;
+  --type-label-weight: 600;
+  --type-label-line-height: 1.3;
+  --type-label-letter-spacing: 0;
+  --type-caption-size: 14px;
+  --type-caption-weight: 400;
+  --type-caption-line-height: 1.4;
+  --type-caption-letter-spacing: 0;
+  --type-chip-size: 13px;
+  --type-chip-weight: 500;
+  --type-chip-line-height: 1.2;
+  --type-chip-letter-spacing: 0;
+  --type-eyebrow-size: 13px;
+  --type-eyebrow-weight: 700;
+  --type-eyebrow-line-height: 1.2;
+  --type-eyebrow-letter-spacing: 0.5px;
+  --type-code-size: 16px;
+  --type-code-weight: 700;
+  --type-code-line-height: 1.2;
+  --type-code-letter-spacing: 1px;
+
+  /* ===== SPACING (4px base) ===== */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --layout-screen-margin-x: var(--space-5);
+  --layout-screen-margin-y: var(--space-5);
+  --layout-stack-gap: var(--space-4);
+  --layout-card-padding-sm: var(--space-3);
+  --layout-card-padding-md: var(--space-4);
+  --layout-card-padding-lg: var(--space-5);
+  --layout-card-gap: var(--space-2);
+  --layout-chip-gap: var(--space-2);
+  --layout-touch-target: 44px;
+  --layout-button-height: var(--space-12);
+  --layout-tabbar-height: 68px;
+
+  /* ===== RADIUS ===== */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --radius-pill: 999px;
+  --radius-full: 50%;
+
+  /* ===== ELEVATION ===== */
+  --elevation-0: none;
+  --elevation-1: 0 1px 2px rgba(16,40,60,.08), 0 1px 1px rgba(16,40,60,.06); /* proposed */
+  --elevation-2: 0 4px 12px rgba(16,40,60,.12); /* proposed */
+  --elevation-3: 0 12px 32px rgba(16,40,60,.18); /* proposed */
+}
+</pre></div><h3>tokens.json</h3><div class="code"><button class="fp-btn fp-btn--sm fp-btn--secondary copy" data-t="c2">Copy</button><pre id="c2">{
+  &quot;$description&quot;: &quot;For Pabor design tokens (W3C design-token format). status = used (in the wireframes) or proposed (new, to be confirmed).&quot;,
+  &quot;palette&quot;: {
+    &quot;navy&quot;: {
+      &quot;800&quot;: {
+        &quot;$value&quot;: &quot;#163F61&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Pressed state for navy surfaces&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;proposed&quot;
+          }
+        }
+      },
+      &quot;700&quot;: {
+        &quot;$value&quot;: &quot;#1D507B&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Brand navy (logo pin, headings, links, hero card)&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;used&quot;
+          }
+        }
+      }
+    },
+    &quot;sky&quot;: {
+      &quot;700&quot;: {
+        &quot;$value&quot;: &quot;#1B6A9C&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Text-safe sky (links/icons on light surfaces)&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;proposed&quot;
+          }
+        }
+      },
+      &quot;500&quot;: {
+        &quot;$value&quot;: &quot;#46A0D4&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Brand sky (logo \&quot;For\&quot;); fills and graphics only&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;used&quot;
+          }
+        }
+      }
+    },
+    &quot;gold&quot;: {
+      &quot;800&quot;: {
+        &quot;$value&quot;: &quot;#5C3F00&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Text on gold-100 (gold chip, warning labels)&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;used&quot;
+          }
+        }
+      },
+      &quot;600&quot;: {
+        &quot;$value&quot;: &quot;#E0A52B&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Pressed state for accent&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;proposed&quot;
+          }
+        }
+      },
+      &quot;500&quot;: {
+        &quot;$value&quot;: &quot;#F1B539&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Brand gold (primary CTA fill)&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;used&quot;
+          }
+        }
+      },
+      &quot;300&quot;: {
+        &quot;$value&quot;: &quot;#E7C970&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Warning card border&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;used&quot;
+          }
+        }
+      },
+      &quot;100&quot;: {
+        &quot;$value&quot;: &quot;#FFF3D6&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Warning / promo surface&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;used&quot;
+          }
+        }
+      }
+    },
+    &quot;neutral&quot;: {
+      &quot;900&quot;: {
+        &quot;$value&quot;: &quot;#10283C&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Ink: primary text&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;used&quot;
+          }
+        }
+      },
+      &quot;700&quot;: {
+        &quot;$value&quot;: &quot;#4A5F73&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Secondary text&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;used&quot;
+          }
+        }
+      },
+      &quot;500&quot;: {
+        &quot;$value&quot;: &quot;#6C879F&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Control borders (replaces neutral-300 for inputs/chips)&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;proposed&quot;
+          }
+        }
+      },
+      &quot;400&quot;: {
+        &quot;$value&quot;: &quot;#7B8FA3&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Disabled text&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;proposed&quot;
+          }
+        }
+      },
+      &quot;300&quot;: {
+        &quot;$value&quot;: &quot;#8FA9C4&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Decorative dashed borders, placeholders (not for controls)&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;used&quot;
+          }
+        }
+      },
+      &quot;200&quot;: {
+        &quot;$value&quot;: &quot;#C5D5E6&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Card and divider borders&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;used&quot;
+          }
+        }
+      },
+      &quot;100&quot;: {
+        &quot;$value&quot;: &quot;#E3EEF8&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Tint surface, info chips, tracks&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;used&quot;
+          }
+        }
+      },
+      &quot;50&quot;: {
+        &quot;$value&quot;: &quot;#F3F7FC&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;App background&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;used&quot;
+          }
+        }
+      },
+      &quot;0&quot;: {
+        &quot;$value&quot;: &quot;#FFFFFF&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Card surface&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;used&quot;
+          }
+        }
+      }
+    },
+    &quot;error&quot;: {
+      &quot;700&quot;: {
+        &quot;$value&quot;: &quot;#8E1D17&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Pressed state for error&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;proposed&quot;
+          }
+        }
+      },
+      &quot;600&quot;: {
+        &quot;$value&quot;: &quot;#B3261E&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Emergency / destructive&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;used&quot;
+          }
+        }
+      },
+      &quot;100&quot;: {
+        &quot;$value&quot;: &quot;#FBE3E0&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Error chip and marker fill&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;used&quot;
+          }
+        }
+      },
+      &quot;50&quot;: {
+        &quot;$value&quot;: &quot;#FDF2F0&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Emergency screen background&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;used&quot;
+          }
+        }
+      }
+    },
+    &quot;success&quot;: {
+      &quot;700&quot;: {
+        &quot;$value&quot;: &quot;#17653F&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Success text&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;proposed&quot;
+          }
+        }
+      },
+      &quot;600&quot;: {
+        &quot;$value&quot;: &quot;#1B7A4B&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Success icon / border&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;proposed&quot;
+          }
+        }
+      },
+      &quot;100&quot;: {
+        &quot;$value&quot;: &quot;#DDF3E7&quot;,
+        &quot;$type&quot;: &quot;color&quot;,
+        &quot;$description&quot;: &quot;Success surface&quot;,
+        &quot;$extensions&quot;: {
+          &quot;forpabor&quot;: {
+            &quot;status&quot;: &quot;proposed&quot;
+          }
+        }
+      }
+    }
+  },
+  &quot;color&quot;: {
+    &quot;primary&quot;: {
+      &quot;$value&quot;: &quot;{palette.navy.700}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Brand, headings, solid buttons, hero card&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;primary-pressed&quot;: {
+      &quot;$value&quot;: &quot;{palette.navy.800}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Pressed solid navy&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;proposed&quot;
+        }
+      }
+    },
+    &quot;secondary&quot;: {
+      &quot;$value&quot;: &quot;{palette.sky.500}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Logo secondary; decorative fills, illustration; never text&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;secondary-text&quot;: {
+      &quot;$value&quot;: &quot;{palette.sky.700}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Secondary as text/icon on light surfaces&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;proposed&quot;
+        }
+      }
+    },
+    &quot;accent&quot;: {
+      &quot;$value&quot;: &quot;{palette.gold.500}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Primary CTA, selected stars, highlights&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;accent-pressed&quot;: {
+      &quot;$value&quot;: &quot;{palette.gold.600}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Pressed primary CTA&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;proposed&quot;
+        }
+      }
+    },
+    &quot;success&quot;: {
+      &quot;$value&quot;: &quot;{palette.success.600}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Success icon/border&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;proposed&quot;
+        }
+      }
+    },
+    &quot;success-text&quot;: {
+      &quot;$value&quot;: &quot;{palette.success.700}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Success text&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;proposed&quot;
+        }
+      }
+    },
+    &quot;success-surface&quot;: {
+      &quot;$value&quot;: &quot;{palette.success.100}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Success banner / \&quot;Done\&quot; chip&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;proposed&quot;
+        }
+      }
+    },
+    &quot;warning&quot;: {
+      &quot;$value&quot;: &quot;{palette.gold.500}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Warning accent (urgent, priority fee)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;warning-text&quot;: {
+      &quot;$value&quot;: &quot;{palette.gold.800}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Warning text&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;warning-surface&quot;: {
+      &quot;$value&quot;: &quot;{palette.gold.100}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Warning card, \&quot;Taga-suyo\&quot; panel, gold chip&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;warning-border&quot;: {
+      &quot;$value&quot;: &quot;{palette.gold.300}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Warning card border&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;error&quot;: {
+      &quot;$value&quot;: &quot;{palette.error.600}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Emergency button, error text&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;error-pressed&quot;: {
+      &quot;$value&quot;: &quot;{palette.error.700}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Pressed error&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;proposed&quot;
+        }
+      }
+    },
+    &quot;error-surface&quot;: {
+      &quot;$value&quot;: &quot;{palette.error.100}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Error chip, ✕ marker&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;error-background&quot;: {
+      &quot;$value&quot;: &quot;{palette.error.50}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Emergency screen background&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;info&quot;: {
+      &quot;$value&quot;: &quot;{palette.navy.700}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Info text/icon (verified chips, notes)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;info-surface&quot;: {
+      &quot;$value&quot;: &quot;{palette.neutral.100}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Info card, \&quot;Verified\&quot; chip&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    }
+  },
+  &quot;surface&quot;: {
+    &quot;background&quot;: {
+      &quot;$value&quot;: &quot;{palette.neutral.50}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;App background behind cards (every screen)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;default&quot;: {
+      &quot;$value&quot;: &quot;{palette.neutral.0}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Cards, inputs, tab bar&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;raised&quot;: {
+      &quot;$value&quot;: &quot;{palette.neutral.0}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Cards that float (sheets, sticky bars): surface-default + elevation-1&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;proposed&quot;
+        }
+      }
+    },
+    &quot;tint&quot;: {
+      &quot;$value&quot;: &quot;{palette.neutral.100}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Info cards, tracks, icon wells&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;brand&quot;: {
+      &quot;$value&quot;: &quot;{palette.navy.700}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Hero card, solid navy button, selected chip&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;accent&quot;: {
+      &quot;$value&quot;: &quot;{palette.gold.500}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Primary button&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;disabled&quot;: {
+      &quot;$value&quot;: &quot;{palette.neutral.100}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Disabled controls&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;proposed&quot;
+        }
+      }
+    }
+  },
+  &quot;overlay&quot;: {
+    &quot;scrim&quot;: {
+      &quot;$value&quot;: &quot;rgba(16, 40, 60, 0.5)&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Behind modals/sheets (neutral-900 @ 50%)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;proposed&quot;
+        }
+      }
+    }
+  },
+  &quot;border&quot;: {
+    &quot;default&quot;: {
+      &quot;$value&quot;: &quot;{palette.neutral.200}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Cards, dividers (decorative)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;control&quot;: {
+      &quot;$value&quot;: &quot;{palette.neutral.500}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Inputs, outlined chips, checkboxes. Corrected from neutral-300 (2.4:1)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;proposed&quot;
+        }
+      }
+    },
+    &quot;brand&quot;: {
+      &quot;$value&quot;: &quot;{palette.navy.700}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Secondary button, selected card/radio&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;warning&quot;: {
+      &quot;$value&quot;: &quot;{palette.gold.300}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Warning card&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;focus&quot;: {
+      &quot;$value&quot;: &quot;{palette.navy.700}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Focus ring on light surfaces&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;proposed&quot;
+        }
+      }
+    },
+    &quot;focus-inverse&quot;: {
+      &quot;$value&quot;: &quot;{palette.gold.500}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Focus ring on navy surfaces&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;proposed&quot;
+        }
+      }
+    }
+  },
+  &quot;text&quot;: {
+    &quot;primary&quot;: {
+      &quot;$value&quot;: &quot;{palette.neutral.900}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Body, titles of list items, button label on gold&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;secondary&quot;: {
+      &quot;$value&quot;: &quot;{palette.neutral.700}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Meta, helper text, inactive tab&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;disabled&quot;: {
+      &quot;$value&quot;: &quot;{palette.neutral.400}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Disabled labels (WCAG-exempt)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;proposed&quot;
+        }
+      }
+    },
+    &quot;inverse&quot;: {
+      &quot;$value&quot;: &quot;{palette.neutral.0}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Text on navy, red, scrim&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;link&quot;: {
+      &quot;$value&quot;: &quot;{palette.navy.700}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Links, prices, headings (underlined for inline links)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;on-brand&quot;: {
+      &quot;$value&quot;: &quot;{palette.neutral.0}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Text on surface-brand&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;on-accent&quot;: {
+      &quot;$value&quot;: &quot;{palette.neutral.900}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Text on surface-accent&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;placeholder&quot;: {
+      &quot;$value&quot;: &quot;{palette.neutral.700}&quot;,
+      &quot;$type&quot;: &quot;color&quot;,
+      &quot;$description&quot;: &quot;Input placeholder&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;proposed&quot;
+        }
+      }
+    }
+  },
+  &quot;font&quot;: {
+    &quot;family&quot;: {
+      &quot;base&quot;: {
+        &quot;$value&quot;: &quot;&#x27;Fira Sans&#x27;, system-ui, sans-serif&quot;,
+        &quot;$type&quot;: &quot;fontFamily&quot;
+      }
+    }
+  },
+  &quot;typography&quot;: {
+    &quot;display-xl&quot;: {
+      &quot;$value&quot;: {
+        &quot;fontFamily&quot;: &quot;{font.family.base}&quot;,
+        &quot;fontSize&quot;: &quot;44px&quot;,
+        &quot;fontWeight&quot;: 700,
+        &quot;lineHeight&quot;: 1.1,
+        &quot;letterSpacing&quot;: &quot;0&quot;
+      },
+      &quot;$type&quot;: &quot;typography&quot;,
+      &quot;$description&quot;: &quot;Counter offer amount&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;display-lg&quot;: {
+      &quot;$value&quot;: {
+        &quot;fontFamily&quot;: &quot;{font.family.base}&quot;,
+        &quot;fontSize&quot;: &quot;34px&quot;,
+        &quot;fontWeight&quot;: 700,
+        &quot;lineHeight&quot;: 1.1,
+        &quot;letterSpacing&quot;: &quot;0&quot;
+      },
+      &quot;$type&quot;: &quot;typography&quot;,
+      &quot;$description&quot;: &quot;Wallet balance&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;title-xl&quot;: {
+      &quot;$value&quot;: {
+        &quot;fontFamily&quot;: &quot;{font.family.base}&quot;,
+        &quot;fontSize&quot;: &quot;28px&quot;,
+        &quot;fontWeight&quot;: 700,
+        &quot;lineHeight&quot;: 1.15,
+        &quot;letterSpacing&quot;: &quot;0&quot;
+      },
+      &quot;$type&quot;: &quot;typography&quot;,
+      &quot;$description&quot;: &quot;Page H1 on every screen, Home greeting, hero card title&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;title-lg&quot;: {
+      &quot;$value&quot;: {
+        &quot;fontFamily&quot;: &quot;{font.family.base}&quot;,
+        &quot;fontSize&quot;: &quot;24px&quot;,
+        &quot;fontWeight&quot;: 700,
+        &quot;lineHeight&quot;: 1.2,
+        &quot;letterSpacing&quot;: &quot;0&quot;
+      },
+      &quot;$type&quot;: &quot;typography&quot;,
+      &quot;$description&quot;: &quot;Profile names, welcome tagline, ServiceRequest&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;title-md&quot;: {
+      &quot;$value&quot;: {
+        &quot;fontFamily&quot;: &quot;{font.family.base}&quot;,
+        &quot;fontSize&quot;: &quot;22px&quot;,
+        &quot;fontWeight&quot;: 700,
+        &quot;lineHeight&quot;: 1.2,
+        &quot;letterSpacing&quot;: &quot;0&quot;
+      },
+      &quot;$type&quot;: &quot;typography&quot;,
+      &quot;$description&quot;: &quot;Prices on offers/posts, chat contact name, stat numbers&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;title-sm&quot;: {
+      &quot;$value&quot;: {
+        &quot;fontFamily&quot;: &quot;{font.family.base}&quot;,
+        &quot;fontSize&quot;: &quot;20px&quot;,
+        &quot;fontWeight&quot;: 700,
+        &quot;lineHeight&quot;: 1.2,
+        &quot;letterSpacing&quot;: &quot;0&quot;
+      },
+      &quot;$type&quot;: &quot;typography&quot;,
+      &quot;$description&quot;: &quot;Role-card titles, price on urgent/home cards&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;heading&quot;: {
+      &quot;$value&quot;: {
+        &quot;fontFamily&quot;: &quot;{font.family.base}&quot;,
+        &quot;fontSize&quot;: &quot;18px&quot;,
+        &quot;fontWeight&quot;: 700,
+        &quot;lineHeight&quot;: 1.25,
+        &quot;letterSpacing&quot;: &quot;0&quot;
+      },
+      &quot;$type&quot;: &quot;typography&quot;,
+      &quot;$description&quot;: &quot;Section headings (\&quot;Mga serbisyo\&quot;, \&quot;Reviews\&quot;)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;body-lg-strong&quot;: {
+      &quot;$value&quot;: {
+        &quot;fontFamily&quot;: &quot;{font.family.base}&quot;,
+        &quot;fontSize&quot;: &quot;16px&quot;,
+        &quot;fontWeight&quot;: 600,
+        &quot;lineHeight&quot;: 1.3,
+        &quot;letterSpacing&quot;: &quot;0&quot;
+      },
+      &quot;$type&quot;: &quot;typography&quot;,
+      &quot;$description&quot;: &quot;Buttons, list-row titles, task titles in cards&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;body-lg&quot;: {
+      &quot;$value&quot;: {
+        &quot;fontFamily&quot;: &quot;{font.family.base}&quot;,
+        &quot;fontSize&quot;: &quot;16px&quot;,
+        &quot;fontWeight&quot;: 400,
+        &quot;lineHeight&quot;: 1.35,
+        &quot;letterSpacing&quot;: &quot;0&quot;
+      },
+      &quot;$type&quot;: &quot;typography&quot;,
+      &quot;$description&quot;: &quot;Inputs, bubbles, card body, feed post text&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;body&quot;: {
+      &quot;$value&quot;: {
+        &quot;fontFamily&quot;: &quot;{font.family.base}&quot;,
+        &quot;fontSize&quot;: &quot;15px&quot;,
+        &quot;fontWeight&quot;: 400,
+        &quot;lineHeight&quot;: 1.35,
+        &quot;letterSpacing&quot;: &quot;0&quot;
+      },
+      &quot;$type&quot;: &quot;typography&quot;,
+      &quot;$description&quot;: &quot;Key/value rows, helper paragraphs, secondary links&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;label&quot;: {
+      &quot;$value&quot;: {
+        &quot;fontFamily&quot;: &quot;{font.family.base}&quot;,
+        &quot;fontSize&quot;: &quot;14px&quot;,
+        &quot;fontWeight&quot;: 600,
+        &quot;lineHeight&quot;: 1.3,
+        &quot;letterSpacing&quot;: &quot;0&quot;
+      },
+      &quot;$type&quot;: &quot;typography&quot;,
+      &quot;$description&quot;: &quot;Field labels&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;caption&quot;: {
+      &quot;$value&quot;: {
+        &quot;fontFamily&quot;: &quot;{font.family.base}&quot;,
+        &quot;fontSize&quot;: &quot;14px&quot;,
+        &quot;fontWeight&quot;: 400,
+        &quot;lineHeight&quot;: 1.4,
+        &quot;letterSpacing&quot;: &quot;0&quot;
+      },
+      &quot;$type&quot;: &quot;typography&quot;,
+      &quot;$description&quot;: &quot;Meta lines, footnotes under totals&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;chip&quot;: {
+      &quot;$value&quot;: {
+        &quot;fontFamily&quot;: &quot;{font.family.base}&quot;,
+        &quot;fontSize&quot;: &quot;13px&quot;,
+        &quot;fontWeight&quot;: 500,
+        &quot;lineHeight&quot;: 1.2,
+        &quot;letterSpacing&quot;: &quot;0&quot;
+      },
+      &quot;$type&quot;: &quot;typography&quot;,
+      &quot;$description&quot;: &quot;Status chips, tab labels, fine print&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;eyebrow&quot;: {
+      &quot;$value&quot;: {
+        &quot;fontFamily&quot;: &quot;{font.family.base}&quot;,
+        &quot;fontSize&quot;: &quot;13px&quot;,
+        &quot;fontWeight&quot;: 700,
+        &quot;lineHeight&quot;: 1.2,
+        &quot;letterSpacing&quot;: &quot;0.5px&quot;
+      },
+      &quot;$type&quot;: &quot;typography&quot;,
+      &quot;$description&quot;: &quot;NAKIKISUYO / TAGA-SUYO labels (uppercase)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;code&quot;: {
+      &quot;$value&quot;: {
+        &quot;fontFamily&quot;: &quot;{font.family.base}&quot;,
+        &quot;fontSize&quot;: &quot;16px&quot;,
+        &quot;fontWeight&quot;: 700,
+        &quot;lineHeight&quot;: 1.2,
+        &quot;letterSpacing&quot;: &quot;1px&quot;
+      },
+      &quot;$type&quot;: &quot;typography&quot;,
+      &quot;$description&quot;: &quot;Referral code&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    }
+  },
+  &quot;space&quot;: {
+    &quot;1&quot;: {
+      &quot;$value&quot;: &quot;4px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Icon gaps, tight inline&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;2&quot;: {
+      &quot;$value&quot;: &quot;8px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Gap inside cards, chip gaps&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;3&quot;: {
+      &quot;$value&quot;: &quot;12px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Compact card padding&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;4&quot;: {
+      &quot;$value&quot;: &quot;16px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Stack gap, card padding&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;5&quot;: {
+      &quot;$value&quot;: &quot;20px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Screen margin, large card padding&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;6&quot;: {
+      &quot;$value&quot;: &quot;24px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Section separation&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;8&quot;: {
+      &quot;$value&quot;: &quot;32px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Large separation&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;10&quot;: {
+      &quot;$value&quot;: &quot;40px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Hero spacing&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;12&quot;: {
+      &quot;$value&quot;: &quot;48px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Button height, top offsets&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    }
+  },
+  &quot;layout&quot;: {
+    &quot;screen-margin-x&quot;: {
+      &quot;$value&quot;: &quot;20px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Left/right padding of every screen (observed 20)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;screen-margin-y&quot;: {
+      &quot;$value&quot;: &quot;20px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Top/bottom screen padding (observed 18, snap to 20)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;stack-gap&quot;: {
+      &quot;$value&quot;: &quot;16px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Vertical gap between blocks on a screen (observed 14, snap to 16)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;card-padding-sm&quot;: {
+      &quot;$value&quot;: &quot;12px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Compact cards: stats, summary (observed 12)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;card-padding-md&quot;: {
+      &quot;$value&quot;: &quot;16px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Default card (observed 14, snap to 16)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;card-padding-lg&quot;: {
+      &quot;$value&quot;: &quot;20px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Selectable/role card, hero card (observed 18–20)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;card-gap&quot;: {
+      &quot;$value&quot;: &quot;8px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Gap between rows inside a card (observed 8)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;chip-gap&quot;: {
+      &quot;$value&quot;: &quot;8px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Gap between chips (observed 6–8)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;touch-target&quot;: {
+      &quot;$value&quot;: &quot;44px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Minimum hit area (every button/chip is 44+)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;button-height&quot;: {
+      &quot;$value&quot;: &quot;48px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Default button&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;tabbar-height&quot;: {
+      &quot;$value&quot;: &quot;68px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Bottom tab bar&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    }
+  },
+  &quot;radius&quot;: {
+    &quot;xs&quot;: {
+      &quot;$value&quot;: &quot;6px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Checkbox boxes, small progress marks&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;sm&quot;: {
+      &quot;$value&quot;: &quot;10px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;OTP boxes, avatar icon wells, inline notices&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;md&quot;: {
+      &quot;$value&quot;: &quot;12px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Buttons, inputs, textareas, placeholders, alerts, segmented controls&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;lg&quot;: {
+      &quot;$value&quot;: &quot;14px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Cards (default, tint, warning, list, role), service grid&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;xl&quot;: {
+      &quot;$value&quot;: &quot;20px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Hero card (“May Pabor Ka Ba?”)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;pill&quot;: {
+      &quot;$value&quot;: &quot;999px&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Chips, filter chips, chat input, Send button&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;full&quot;: {
+      &quot;$value&quot;: &quot;50%&quot;,
+      &quot;$type&quot;: &quot;dimension&quot;,
+      &quot;$description&quot;: &quot;Avatars, radio dots, steppers, step circles, stars&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    }
+  },
+  &quot;elevation&quot;: {
+    &quot;0&quot;: {
+      &quot;$value&quot;: &quot;none&quot;,
+      &quot;$type&quot;: &quot;shadow&quot;,
+      &quot;$description&quot;: &quot;All cards in the screens today: flat, 1px border-default&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;used&quot;
+        }
+      }
+    },
+    &quot;1&quot;: {
+      &quot;$value&quot;: &quot;0 1px 2px rgba(16,40,60,.08), 0 1px 1px rgba(16,40,60,.06)&quot;,
+      &quot;$type&quot;: &quot;shadow&quot;,
+      &quot;$description&quot;: &quot;Raised card, sticky action bar, tab bar if content scrolls under it&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;proposed&quot;
+        }
+      }
+    },
+    &quot;2&quot;: {
+      &quot;$value&quot;: &quot;0 4px 12px rgba(16,40,60,.12)&quot;,
+      &quot;$type&quot;: &quot;shadow&quot;,
+      &quot;$description&quot;: &quot;Bottom sheet, dropdown, offer detail pop-up&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;proposed&quot;
+        }
+      }
+    },
+    &quot;3&quot;: {
+      &quot;$value&quot;: &quot;0 12px 32px rgba(16,40,60,.18)&quot;,
+      &quot;$type&quot;: &quot;shadow&quot;,
+      &quot;$description&quot;: &quot;Modal dialog (cancel errand, emergency confirm)&quot;,
+      &quot;$extensions&quot;: {
+        &quot;forpabor&quot;: {
+          &quot;status&quot;: &quot;proposed&quot;
+        }
+      }
+    }
+  }
+}
+</pre></div><h3>components.css</h3><div class="code"><button class="fp-btn fp-btn--sm fp-btn--secondary copy" data-t="c3">Copy</button><pre id="c3">/* For Pabor components. Requires tokens.css. States marked proposed are not shown in the wireframes. */
+.fp-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);box-sizing:border-box;min-height:var(--layout-button-height);padding:0 var(--space-4);border:1.5px solid transparent;border-radius:var(--radius-md);font:var(--type-body-lg-strong-weight) var(--type-body-lg-strong-size)/var(--type-body-lg-strong-line-height) var(--font-family-base);text-decoration:none;cursor:pointer}
+.fp-btn--sm{min-height:var(--layout-touch-target);font-size:15px}
+.fp-btn--primary{background:var(--surface-accent);color:var(--text-on-accent)}
+.fp-btn--navy{background:var(--surface-brand);color:var(--text-on-brand)}
+.fp-btn--secondary{background:var(--surface-default);color:var(--text-link);border-color:var(--border-brand)}
+.fp-btn--danger{background:var(--color-error);color:var(--text-inverse)}
+.fp-btn--ghost{background:transparent;color:var(--text-link);text-decoration:underline}
+.fp-btn--primary:active,.fp-btn--primary.is-pressed{background:var(--color-accent-pressed)}          /* proposed */
+.fp-btn--navy:active,.fp-btn--navy.is-pressed{background:var(--color-primary-pressed)}              /* proposed */
+.fp-btn--secondary:active,.fp-btn--secondary.is-pressed{background:var(--surface-tint)}             /* proposed */
+.fp-btn--danger:active,.fp-btn--danger.is-pressed{background:var(--color-error-pressed)}            /* proposed */
+.fp-btn--ghost:active,.fp-btn--ghost.is-pressed{background:var(--surface-tint)}                     /* proposed */
+.fp-btn:focus-visible,.fp-btn.is-focus,.fp-chip-filter:focus-visible,.fp-card--link:focus-visible{outline:3px solid var(--border-focus);outline-offset:2px} /* proposed */
+.fp-btn--navy:focus-visible,.fp-btn--navy.is-focus,.fp-btn--danger:focus-visible,.fp-btn--danger.is-focus{outline-color:var(--border-focus-inverse)}
+.fp-btn:disabled,.fp-btn.is-disabled{background:var(--surface-disabled);color:var(--text-disabled);border-color:var(--border-default);cursor:not-allowed;text-decoration:none} /* proposed */
+.fp-chip{display:inline-flex;align-items:center;border-radius:var(--radius-pill);padding:var(--space-1) var(--space-3);font:var(--type-chip-weight) var(--type-chip-size)/var(--type-chip-line-height) var(--font-family-base);white-space:nowrap}
+.fp-chip--verified{background:var(--color-info-surface);color:var(--color-info)}
+.fp-chip--highlight{background:var(--color-warning-surface);color:var(--color-warning-text)}
+.fp-chip--plain{background:var(--surface-default);color:var(--text-primary);border:1px solid var(--border-control)}
+.fp-chip--danger{background:var(--color-error-surface);color:var(--color-error)}
+.fp-chip--success{background:var(--color-success-surface);color:var(--color-success-text)}   /* proposed */
+.fp-chip-filter{min-height:var(--layout-touch-target);padding:0 var(--space-4);border-radius:var(--radius-pill);border:1.5px solid var(--border-control);background:var(--surface-default);color:var(--text-link);font:600 15px var(--font-family-base);cursor:pointer}
+.fp-chip-filter[aria-pressed=&quot;true&quot;],.fp-chip-filter.is-selected{background:var(--surface-brand);border-color:var(--surface-brand);color:var(--text-on-brand)}
+.fp-chip-filter:active,.fp-chip-filter.is-pressed{background:var(--surface-tint)}                /* proposed */
+.fp-chip-filter:disabled,.fp-chip-filter.is-disabled{background:var(--surface-disabled);color:var(--text-disabled);border-color:var(--border-default);cursor:not-allowed} /* proposed */
+.fp-card{display:flex;flex-direction:column;gap:var(--layout-card-gap);box-sizing:border-box;padding:var(--layout-card-padding-md);background:var(--surface-default);border:1px solid var(--border-default);border-radius:var(--radius-lg)}
+.fp-card--sm{padding:var(--layout-card-padding-sm)}
+.fp-card--tint{background:var(--surface-tint)}
+.fp-card--warning{background:var(--color-warning-surface);border-color:var(--color-warning-border)}
+.fp-card--selectable{padding:var(--layout-card-padding-lg);border:1.5px solid var(--border-brand)}
+.fp-card--hero{padding:var(--layout-card-padding-lg);background:var(--surface-brand);color:var(--text-on-brand);border-color:transparent;border-radius:var(--radius-xl)}
+.fp-card--raised{box-shadow:var(--elevation-1)}                                               /* proposed */
+.fp-card--link:active,.fp-card--link.is-pressed{background:var(--surface-background)}        /* proposed */
+.fp-card.is-disabled{background:var(--surface-disabled);color:var(--text-disabled)}           /* proposed */
+</pre></div></section>
+</main></div>
+<script>
+document.querySelectorAll('.copy').forEach(function(b){b.addEventListener('click',function(){var t=document.getElementById(b.dataset.t).textContent;try{navigator.clipboard.writeText(t).then(function(){b.textContent='Copied'},function(){b.textContent='Copy failed'})}catch(e){b.textContent='Copy failed'}setTimeout(function(){b.textContent='Copy'},1800)})});
+</script></body></html>

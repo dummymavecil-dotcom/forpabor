@@ -1,0 +1,35 @@
+/* For Pabor components. Requires tokens.css. States marked proposed are not shown in the wireframes. */
+.fp-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--space-2);box-sizing:border-box;min-height:var(--layout-button-height);padding:0 var(--space-4);border:1.5px solid transparent;border-radius:var(--radius-md);font:var(--type-body-lg-strong-weight) var(--type-body-lg-strong-size)/var(--type-body-lg-strong-line-height) var(--font-family-base);text-decoration:none;cursor:pointer}
+.fp-btn--sm{min-height:var(--layout-touch-target);font-size:15px}
+.fp-btn--primary{background:var(--surface-accent);color:var(--text-on-accent)}
+.fp-btn--navy{background:var(--surface-brand);color:var(--text-on-brand)}
+.fp-btn--secondary{background:var(--surface-default);color:var(--text-link);border-color:var(--border-brand)}
+.fp-btn--danger{background:var(--color-error);color:var(--text-inverse)}
+.fp-btn--ghost{background:transparent;color:var(--text-link);text-decoration:underline}
+.fp-btn--primary:active,.fp-btn--primary.is-pressed{background:var(--color-accent-pressed)}          /* proposed */
+.fp-btn--navy:active,.fp-btn--navy.is-pressed{background:var(--color-primary-pressed)}              /* proposed */
+.fp-btn--secondary:active,.fp-btn--secondary.is-pressed{background:var(--surface-tint)}             /* proposed */
+.fp-btn--danger:active,.fp-btn--danger.is-pressed{background:var(--color-error-pressed)}            /* proposed */
+.fp-btn--ghost:active,.fp-btn--ghost.is-pressed{background:var(--surface-tint)}                     /* proposed */
+.fp-btn:focus-visible,.fp-btn.is-focus,.fp-chip-filter:focus-visible,.fp-card--link:focus-visible{outline:3px solid var(--border-focus);outline-offset:2px} /* proposed */
+.fp-btn--navy:focus-visible,.fp-btn--navy.is-focus,.fp-btn--danger:focus-visible,.fp-btn--danger.is-focus{outline-color:var(--border-focus-inverse)}
+.fp-btn:disabled,.fp-btn.is-disabled{background:var(--surface-disabled);color:var(--text-disabled);border-color:var(--border-default);cursor:not-allowed;text-decoration:none} /* proposed */
+.fp-chip{display:inline-flex;align-items:center;border-radius:var(--radius-pill);padding:var(--space-1) var(--space-3);font:var(--type-chip-weight) var(--type-chip-size)/var(--type-chip-line-height) var(--font-family-base);white-space:nowrap}
+.fp-chip--verified{background:var(--color-info-surface);color:var(--color-info)}
+.fp-chip--highlight{background:var(--color-warning-surface);color:var(--color-warning-text)}
+.fp-chip--plain{background:var(--surface-default);color:var(--text-primary);border:1px solid var(--border-control)}
+.fp-chip--danger{background:var(--color-error-surface);color:var(--color-error)}
+.fp-chip--success{background:var(--color-success-surface);color:var(--color-success-text)}   /* proposed */
+.fp-chip-filter{min-height:var(--layout-touch-target);padding:0 var(--space-4);border-radius:var(--radius-pill);border:1.5px solid var(--border-control);background:var(--surface-default);color:var(--text-link);font:600 15px var(--font-family-base);cursor:pointer}
+.fp-chip-filter[aria-pressed="true"],.fp-chip-filter.is-selected{background:var(--surface-brand);border-color:var(--surface-brand);color:var(--text-on-brand)}
+.fp-chip-filter:active,.fp-chip-filter.is-pressed{background:var(--surface-tint)}                /* proposed */
+.fp-chip-filter:disabled,.fp-chip-filter.is-disabled{background:var(--surface-disabled);color:var(--text-disabled);border-color:var(--border-default);cursor:not-allowed} /* proposed */
+.fp-card{display:flex;flex-direction:column;gap:var(--layout-card-gap);box-sizing:border-box;padding:var(--layout-card-padding-md);background:var(--surface-default);border:1px solid var(--border-default);border-radius:var(--radius-lg)}
+.fp-card--sm{padding:var(--layout-card-padding-sm)}
+.fp-card--tint{background:var(--surface-tint)}
+.fp-card--warning{background:var(--color-warning-surface);border-color:var(--color-warning-border)}
+.fp-card--selectable{padding:var(--layout-card-padding-lg);border:1.5px solid var(--border-brand)}
+.fp-card--hero{padding:var(--layout-card-padding-lg);background:var(--surface-brand);color:var(--text-on-brand);border-color:transparent;border-radius:var(--radius-xl)}
+.fp-card--raised{box-shadow:var(--elevation-1)}                                               /* proposed */
+.fp-card--link:active,.fp-card--link.is-pressed{background:var(--surface-background)}        /* proposed */
+.fp-card.is-disabled{background:var(--surface-disabled);color:var(--text-disabled)}           /* proposed */
